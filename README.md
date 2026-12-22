@@ -30,16 +30,25 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 
 ### Minggu 1 — Inisialisasi Project
 
-- [ ] Inisialisasi project Node.js.
-- [ ] Inisialisasi repository Git.
-- [ ] Membuat dokumentasi awal project.
-- [ ] Instalasi dependency.
-- [ ] Membuat struktur folder layered architecture.
-- [ ] Konfigurasi Express.js.
-- [ ] Konfigurasi environment variable.
+- [X] Inisialisasi project Node.js.
+- [X] Inisialisasi repository Git.
+- [X] Membuat dokumentasi awal project.
+- [X] Instalasi dependency.
+- [X] Membuat struktur folder layered architecture.
+- [X] Konfigurasi Express.js.
+- [X] Konfigurasi environment variable.
 - [ ] Konfigurasi PostgreSQL dan Sequelize.
-- [ ] Implementasi endpoint health check.
+- [X] Implementasi endpoint health check.
 
-## Status Project
+## Hasil Pengembangan
 
-Dalam tahap pengembangan.
+API dasar telah dapat dijalankan pada lingkungan lokal.
+Endpoint health check dan penanganan endpoint yang tidak
+ditemukan telah diuji menggunakan Jest dan Supertest.
+
+### Rencana Pengembangan Berikutnya
+
+- Konfigurasi database PostgreSQL.
+- Konfigurasi Sequelize ORM.
+- Pembuatan model dan migration database.
+- Pembuatan relasi antarentitas.
