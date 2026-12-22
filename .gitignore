@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage/
+
+# Logs
+logs/
+*.log
+
+# Deployment
+.vercel/
+
+# Operating system
+.DS_Store
+Thumbs.db
