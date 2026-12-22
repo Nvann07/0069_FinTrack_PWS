@@ -1,0 +1,3 @@
+foreach ($folder in $folders) {
+    New-Item -ItemType File -Path "$folder/.gitkeep" -Force | Out-Null
+}
