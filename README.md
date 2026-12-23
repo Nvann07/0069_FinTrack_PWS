@@ -221,3 +221,8 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 
 - [x] [Impor koleksi Postman v2.1](postman/FinTrack.postman_collection.json). Buat environment lokal berisi email baru dan password uji 8–72 byte. Atur baseUrl jika berbeda dari http://localhost:3000/api/v1. Aktifkan cookie jar lalu jalankan semua folder secara berurutan dengan Collection Runner. Variabel token dan ID hanya dipakai selama run. Folder administrasi mengharapkan 403 untuk akun biasa. Koleksi menghapus data keuangan contoh dan logout. Akun yang didaftarkan secara manual tetap ada.
 - [x] Generator node postman/generate.js membaca OpenAPI. Tes Jest 142/142 lulus. Newman 6.2.1 menjalankan 37 permintaan dan 74 pemeriksaan tanpa kegagalan menggunakan Express dan Supabase pengembangan. Skrip tests/newman.js juga menghapus akun sementara. Tidak ada kredensial dalam koleksi.
+
+### Minggu 2 — Pengujian keamanan Phase 09
+
+- [x] Tambahan 14 tes keamanan mencakup klaim dan masa berlaku JWT, sesi yang dicabut, CSRF, CORS, header Helmet, batas request serta penyembunyian detail kesalahan.
+- [x] Jest dengan coverage lulus 156/156 dalam 15 suite. Cakupan baris 71,34% untuk eksekusi Jest, di luar skrip integrasi Supabase dan Newman.
