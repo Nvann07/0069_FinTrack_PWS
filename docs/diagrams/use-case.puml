@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+title FinTrack — cakupan Phase 02 dan rencana aplikasi
+actor "Pengunjung" as Guest
+actor "Pengguna" as User
+actor "Admin" as Admin
+Admin --|> User
+rectangle "FinTrack" {
+    usecase "Memeriksa status API" as Health
+    package "Direncanakan" {
+        usecase "Mendaftar sebagai pengguna" as Register
+        usecase "Masuk" as Login
+        usecase "Mengatur profil dan tema" as Profile
+        usecase "Keluar" as Logout
+        usecase "Memantau dashboard" as Dashboard
+        usecase "Mengelola dompet" as Wallet
+        usecase "Mengelola kategori" as Category
+        usecase "Mengelola transaksi" as Tx
+        usecase "Memantau dan mengatur anggaran" as Budget
+        usecase "Mengelola target tabungan" as Goal
+        usecase "Melihat laporan keuangan" as Report
+        usecase "Mencari dan melihat detail akun" as Accounts
+        usecase "Mengaktifkan atau menonaktifkan akun" as Status
+    }
+}
+Guest --> Health
+Guest --> Register
+Guest --> Login
+User --> Profile
+User --> Logout
+User --> Dashboard
+User --> Wallet
+User --> Category
+User --> Tx
+User --> Budget
+User --> Goal
+User --> Report
+Admin --> Accounts
+Admin --> Status
+note bottom of Admin
+  Akses keuangan hanya untuk data sendiri.
+  Administrasi hanya mencakup akun.
+end note
+@enduml

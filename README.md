@@ -1,11 +1,10 @@
-
-# FinTrack API
+# FinTrack
 
 ## Deskripsi Project
 
 FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pribadi. Sistem ini membantu pengguna mencatat pemasukan, pengeluaran, saldo dompet, anggaran bulanan, dan target tabungan.
 
-## Fitur Utama
+## Fitur yang direncanakan
 
 - Autentikasi dan otorisasi pengguna.
 - Pengelolaan dompet.
@@ -15,7 +14,7 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 - Pengelolaan target tabungan.
 - Monitoring dan laporan keuangan.
 
-## Teknologi yang Digunakan
+## Teknologi dan target integrasi
 
 - Node.js
 - Express.js
@@ -37,21 +36,8 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 - [X] Membuat struktur folder layered architecture.
 - [X] Konfigurasi Express.js.
 - [X] Konfigurasi environment variable.
-- [ ] Konfigurasi PostgreSQL dan Sequelize.
+- [x] Konfigurasi PostgreSQL dan Sequelize diselesaikan pada minggu kedua.
 - [X] Implementasi endpoint health check.
-
-## Hasil Pengembangan
-
-API dasar telah dapat dijalankan pada lingkungan lokal.
-Endpoint health check dan penanganan endpoint yang tidak
-ditemukan telah diuji menggunakan Jest dan Supertest.
-
-### Rencana Pengembangan Berikutnya
-
-- Konfigurasi database PostgreSQL.
-- Konfigurasi Sequelize ORM.
-- Pembuatan model dan migration database.
-- Pembuatan relasi antarentitas.
 
 ### Minggu 1 — Penyempurnaan Phase 01
 
@@ -95,3 +81,14 @@ Setelah menyiapkan database pengembangan, jalankan npm run db:migrate lalu npm r
 Gunakan connect() dari src/config/database.js dan initModels(db) dari src/models/index.js. Gunakan migration untuk perubahan skema. Jangan gunakan sync untuk membangun database. Di API mendatang, batasi semua akses menurut userId dari sesi dan pilih atribut respons secara eksplisit. Constraint mencegah relasi silang, sedangkan otorisasi pembacaan masih memerlukan pemeriksaan di API.
 
 Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan Decimal.js dalam perhitungan. Saldo awal berasal dari wallets.balance. Trigger PostgreSQL menentukan tipe dari kategori dan menyesuaikan saldo ketika transaksi dibuat, diubah atau dihapus. Jangan memperbarui saldo kedua kalinya di service. Saldo negatif diperbolehkan. Anggaran memakai tanggal pertama bulan dan kategori pengeluaran. Tabungan tidak mengubah saldo.
+
+### Minggu 2 — Dokumentasi perancangan
+
+- [x] [ERD Mermaid](docs/diagrams/erd.mmd) memuat tujuh tabel aplikasi. Pemeriksaan lokal mencocokkan 54 kolom dan sembilan relasi dengan model Sequelize. Tabel metadata internal Sequelize tidak ditampilkan.
+- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan pemeriksaan status API yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
+
+Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi transaksi dan anggaran ke kategori memakai user_id, category_id dan category_type. Email unik tanpa membedakan kapital. Nama dompet unik per pemilik dan nama kategori unik per pemilik serta tipe. Satu kategori pengeluaran hanya memiliki satu anggaran per pemilik per bulan.
+
+## Berikutnya — Phase 03
+
+Sepakati kontrak autentikasi, lalu implementasikan registrasi, login, rotasi sesi, logout, profil, RBAC, pembatasan percobaan dan pengujian isolasi pengguna. Saat ini hanya GET /api/v1/health yang tersedia. Belum ada deployment atau frontend aktif.
