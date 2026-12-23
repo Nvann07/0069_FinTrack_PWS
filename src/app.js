@@ -12,7 +12,7 @@ const app = express();
 
 // Middleware keamanan dan parsing request
 app.use(helmet());
-app.use(cors({ origin: require('./config/env').origins }));
+app.use(cors({ origin: require('./config/env').origins, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({
     extended: true,

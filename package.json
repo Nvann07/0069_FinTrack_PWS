@@ -13,7 +13,8 @@
     "db:status": "sequelize-cli db:migrate:status",
     "db:seed": "sequelize-cli db:seed:all",
     "db:unseed": "sequelize-cli db:seed:undo:all",
-    "test:db": "node tests/postgres.js"
+    "test:db": "node tests/postgres.js",
+    "test:supabase": "node tests/supabase.js"
   },
   "keywords": [],
   "author": "",

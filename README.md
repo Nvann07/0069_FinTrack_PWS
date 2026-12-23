@@ -6,7 +6,7 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 
 ## Fitur yang direncanakan
 
-- Autentikasi dan otorisasi pengguna.
+
 - Pengelolaan dompet.
 - Pengelolaan kategori.
 - Pengelolaan transaksi keuangan.
@@ -48,7 +48,7 @@ Gunakan Node.js 24 dan npm ci. Salin .env.example ke .env hanya jika belum ada. 
 
 ## Rencana pengembangan full-stack
 
-Backend Express tetap di root. Setelah database, prioritas berikutnya adalah autentikasi dan RBAC, modul keuangan, laporan, pengujian, Swagger/OpenAPI, Postman dan persiapan deployment. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
+Backend Express tetap di root. Setelah autentikasi, prioritas berikutnya adalah modul keuangan, laporan, pengujian, Swagger/OpenAPI, Postman dan persiapan deployment. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
 
 | Tahap | Rencana frontend di frontend/ | Status |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Dokumentasi perancangan dibatasi pada ERD dan Use Case Diagram. Pemilik proyek m
 - [x] Konfigurasi Sequelize dan Sequelize CLI, validasi kredensial, TLS wajib di produksi dan nama database berakhiran _test untuk lingkungan test.
 - [x] Sebelas tes Jest lulus. Sequelize CLI berhasil memeriksa status migration pada klaster PostgreSQL 18 sementara.
 
-Untuk pengembangan, siapkan database PostgreSQL kosong dan role pemilik skema. Isi DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD dan DB_SSL pada .env lokal. Hindari menyimpan rahasia di Git. Gunakan npm run db:status untuk memeriksa koneksi. Gunakan NODE_EXTRA_CA_CERTS jika sertifikat server memakai CA privat.
+Gunakan DATABASE_URL Supabase sesuai panduan Phase 03. Hindari menyimpan rahasia di Git.
 
 Pengembangan saat ini menggunakan Supabase. Skrip test:db lama khusus untuk klaster lokal terisolasi dan tidak digunakan pada alur Supabase.
 
@@ -84,19 +84,19 @@ Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan D
 ### Minggu 2 — Dokumentasi perancangan
 
 - [x] [ERD Mermaid](docs/diagrams/erd.mmd) memuat tujuh tabel aplikasi. Pemeriksaan lokal mencocokkan 54 kolom dan sembilan relasi dengan model Sequelize. Tabel metadata internal Sequelize tidak ditampilkan.
-- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan pemeriksaan status API yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
+- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan status API dan autentikasi yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
 
 Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi transaksi dan anggaran ke kategori memakai user_id, category_id dan category_type. Email unik tanpa membedakan kapital. Nama dompet unik per pemilik dan nama kategori unik per pemilik serta tipe. Satu kategori pengeluaran hanya memiliki satu anggaran per pemilik per bulan.
 
-## Berikutnya — Phase 03
+## Phase 03 — Autentikasi dan otorisasi
 
-Sepakati kontrak autentikasi, lalu implementasikan registrasi, login, rotasi sesi, logout, profil, RBAC, pembatasan percobaan dan pengujian isolasi pengguna. Saat ini hanya GET /api/v1/health yang tersedia. Belum ada deployment atau frontend aktif.
+API menyediakan pemeriksaan status dan enam endpoint autentikasi. Belum ada deployment atau frontend aktif.
 
 ### Minggu 2 — Awal Phase 03, kontrol akses berdasarkan peran
 
 - [x] Menambahkan middleware requireRole untuk memeriksa status aktif dan peran akun. Middleware mengembalikan 401 tanpa identitas dan 403 jika akun tidak aktif atau peran tidak diizinkan.
 - [x] npm test lulus 20/20 dalam empat suite, termasuk sembilan tes baru pada aplikasi Express khusus pengujian.
-- [ ] Hubungkan middleware ke endpoint setelah autentikasi memuat akun terkini ke req.user. Pemeriksaan kepemilikan data keuangan tetap diperlukan untuk setiap pengguna, termasuk admin.
+- [x] Endpoint profil memakai middleware peran setelah autentikasi memuat akun terkini ke req.user. Pemeriksaan kepemilikan data keuangan tetap diperlukan untuk setiap pengguna, termasuk admin.
 
 ### Minggu 2 — Supabase dan konfigurasi sesi
 
@@ -107,3 +107,22 @@ Gunakan proyek Supabase khusus FinTrack. Salin URI dari Connect ke DATABASE_URL 
 Gunakan koneksi pemilik tabel untuk migration dan backend. Nonaktifkan Data API bila tidak digunakan sebelum menjalankan migration. Jalankan npm run db:migrate kemudian npm run db:status. RLS aktif tanpa policy klien pada tabel aplikasi. Hindari db:undo di Supabase karena membatalkan migration keamanan akan menonaktifkan RLS. Untuk verifikasi konfigurasi gunakan npm test. Tidak perlu menjalankan seeder di Supabase.
 
 Jika Node.js belum mempercayai CA Supabase, simpan [sertifikat publik resmi](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) sebagai .env.supabase.crt di root. File ini diabaikan Git dan dimuat saat mengakses host Supabase. Verifikasi TLS tetap aktif.
+
+### Minggu 2 — Phase 03, integrasi autentikasi
+
+- [x] Registrasi pengguna biasa, bcrypt, login, JWT 15 menit, rotasi refresh token 7 hari, logout dan profil.
+- [x] npm test lulus 28/28 dalam enam suite. npm run test:supabase berhasil menguji seluruh endpoint melalui Express dan Supabase pengembangan. Akun acak dibersihkan setelah tes. Dua refresh serentak menghasilkan satu respons 200 dan satu 401. Sesi lama ditolak setelah refresh dan logout.
+- [x] Uji penolakan role pada registrasi, konflik email, akun nonaktif, batas percobaan, preflight CORS dan CSRF.
+
+| Metode | Jalur | Masukan |
+| --- | --- | --- |
+| POST | /api/v1/auth/register | name, email, password |
+| POST | /api/v1/auth/login | email, password |
+| POST | /api/v1/auth/refresh | cookie ft_refresh |
+| POST | /api/v1/auth/logout | cookie ft_refresh |
+| GET | /api/v1/auth/me | Bearer JWT |
+| PATCH | /api/v1/auth/me | Bearer JWT dan name |
+
+Gunakan JSON. Nama 2–100 karakter dan kata sandi minimal 8 karakter, maksimal 72 byte UTF-8. Semua POST autentikasi memerlukan header X-FinTrack-CSRF bernilai 1. Browser harus memakai origin yang terdaftar dan mengaktifkan withCredentials. Simpan data.accessToken di memori dan kirim Authorization dengan skema Bearer. Cookie HttpOnly otomatis dikirim ke jalur autentikasi dan memakai Secure di produksi. Database hanya menyimpan hash refresh token. Rotasi mencabut akses lama. Frontend perlu menyatukan permintaan refresh bersamaan.
+
+Pembatasan berlaku per IP selama 15 menit pada setiap proses Express. Batasnya 10 registrasi, 10 login gagal, 60 refresh dan 60 logout. Sebelum deployment multi-instance, siapkan penyimpanan bersama dan verifikasi konfigurasi proxy. Berikutnya Phase 04 untuk dompet pribadi.

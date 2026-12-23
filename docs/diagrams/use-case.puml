@@ -2,18 +2,22 @@
 left to right direction
 skinparam monochrome true
 skinparam shadowing false
-title FinTrack — cakupan Phase 02 dan rencana aplikasi
+title FinTrack — cakupan Phase 03 dan rencana aplikasi
 actor "Pengunjung" as Guest
 actor "Pengguna" as User
 actor "Admin" as Admin
 Admin --|> User
 rectangle "FinTrack" {
     usecase "Memeriksa status API" as Health
-    package "Direncanakan" {
+    package "Autentikasi aktif" {
         usecase "Mendaftar sebagai pengguna" as Register
         usecase "Masuk" as Login
-        usecase "Mengatur profil dan tema" as Profile
+        usecase "Melihat profil dan memperbarui nama" as Profile
         usecase "Keluar" as Logout
+        usecase "Memperbarui sesi" as Refresh
+    }
+    package "Direncanakan" {
+        usecase "Mengatur tema" as Theme
         usecase "Memantau dashboard" as Dashboard
         usecase "Mengelola dompet" as Wallet
         usecase "Mengelola kategori" as Category
@@ -29,6 +33,8 @@ Guest --> Health
 Guest --> Register
 Guest --> Login
 User --> Profile
+User --> Refresh
+User --> Theme
 User --> Logout
 User --> Dashboard
 User --> Wallet
