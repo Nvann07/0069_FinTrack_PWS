@@ -43,7 +43,6 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 
 - [x] Validasi konfigurasi aplikasi, pembatasan CORS dan pemuatan dotenv tanpa log rutin.
 - [x] Pengujian lokal dengan npm test berhasil, 8 tes dalam 2 suite.
-- [x] Menetapkan pedoman kontribusi individu di AGENTS.md.
 
 Gunakan Node.js 24 dan npm ci. Salin .env.example ke .env hanya jika belum ada. Jalankan npm run dev dan periksa GET /api/v1/health untuk status proses API. CORS_ORIGINS menerima daftar origin yang dipisahkan koma tanpa garis miring akhir. Produksi mewajibkan origin HTTPS eksplisit.
 
