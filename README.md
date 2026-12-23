@@ -127,7 +127,7 @@ Jika Node.js belum mempercayai CA Supabase, simpan [sertifikat publik resmi](htt
 
 Gunakan JSON. Nama 2–100 karakter dan kata sandi minimal 8 karakter, maksimal 72 byte UTF-8. Semua POST autentikasi memerlukan header X-FinTrack-CSRF bernilai 1. Browser harus memakai origin yang terdaftar dan mengaktifkan withCredentials. Simpan data.accessToken di memori dan kirim Authorization dengan skema Bearer. Cookie HttpOnly otomatis dikirim ke jalur autentikasi dan memakai Secure di produksi. Database hanya menyimpan hash refresh token. Rotasi mencabut akses lama. Frontend perlu menyatukan permintaan refresh bersamaan.
 
-Pembatasan berlaku per IP selama 15 menit pada setiap proses Express. Batasnya 10 registrasi, 10 login gagal, 60 refresh dan 60 logout. Sebelum deployment multi-instance, siapkan penyimpanan bersama dan verifikasi konfigurasi proxy.
+Pembatasan berlaku per IP selama 15 menit. Batasnya 10 registrasi, 10 login gagal, 60 refresh dan 60 logout. Konfigurasi produksi lintas instance dijelaskan pada Phase 10A.
 
 ## Phase 04 — Dompet pribadi
 
@@ -241,3 +241,9 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 - [x] Konfigurasi Express di root dan Node.js 24.x. npm run build menyalin lima aset publik Swagger dari dependency terkunci. HTML dan spesifikasi JSON tetap dilayani oleh Express.
 - [x] npm test lulus 167/167. Builder @vercel/express 39.0.0 dijalankan di salinan sementara tanpa .env. Handler src/app.js dapat dimuat, pg dan bcrypt tersedia. Health, Swagger dan OpenAPI mengembalikan 200. Transaksi tanpa sesi mengembalikan 401.
 - [x] Chrome headless menampilkan 37 operasi dari paket lokal dengan simulasi penyajian aset publik. Verifikasi URL Vercel menunggu Phase 10B.
+
+### Minggu 2 — Pembatasan autentikasi lintas instance
+
+- [x] Mode produksi menggunakan penghitung bersama melalui PostgreSQL. Alamat IP diubah menjadi kunci HMAC per operasi. Development tetap memakai penghitung proses.
+- [x] npm test lulus 169/169. Skrip tests/supabase-limits.js menguji dua store pada transaksi yang sama, perbedaan endpoint, pengurangan, reset dan kedaluwarsa. Migration naik dan turun serta rollback berhasil. Skema internal dipastikan tidak ada sesudah tes.
+- [ ] Sebelum menjalankan autentikasi produksi, terapkan migration 20261223000500-auth-limits.js ke database tujuan. Build tidak menjalankan migration.

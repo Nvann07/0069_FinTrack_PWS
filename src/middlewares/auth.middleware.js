@@ -1,4 +1,5 @@
 const { rateLimit } = require('express-rate-limit');
+const { PostgresStore } = require('../repositories/rate-limit.store');
 const { origins, nodeEnv, port } = require('../config/env');
 const { authenticate } = require('../services/auth.service');
 const { errorResponse } = require('../utils/response');
@@ -22,7 +23,8 @@ function protectRequest(req, res, next) {
     next();
 }
 
-const limit = (count, skipSuccessfulRequests = false) => rateLimit({
+const limit = (endpoint, count, skipSuccessfulRequests = false) => rateLimit({
+    ...(nodeEnv === 'production' ? { store: new PostgresStore(endpoint) } : {}),
     windowMs: 15 * 60 * 1000, limit: count, skipSuccessfulRequests,
     standardHeaders: 'draft-7', legacyHeaders: false,
     handler: (req, res) => errorResponse(res, 429, 'Terlalu banyak percobaan. Coba lagi nanti'),
