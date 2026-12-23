@@ -4,10 +4,15 @@
 
 FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pribadi. Sistem ini membantu pengguna mencatat pemasukan, pengeluaran, saldo dompet, anggaran bulanan, dan target tabungan.
 
+## Fitur API yang tersedia
+
+- Pemeriksaan status, autentikasi, sesi dan profil.
+- Pengelolaan dompet pribadi.
+
 ## Fitur yang direncanakan
 
 
-- Pengelolaan dompet.
+
 - Pengelolaan kategori.
 - Pengelolaan transaksi keuangan.
 - Pengelolaan anggaran.
@@ -84,7 +89,7 @@ Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan D
 ### Minggu 2 — Dokumentasi perancangan
 
 - [x] [ERD Mermaid](docs/diagrams/erd.mmd) memuat tujuh tabel aplikasi. Pemeriksaan lokal mencocokkan 54 kolom dan sembilan relasi dengan model Sequelize. Tabel metadata internal Sequelize tidak ditampilkan.
-- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan status API dan autentikasi yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
+- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan status API, autentikasi dan dompet yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
 
 Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi transaksi dan anggaran ke kategori memakai user_id, category_id dan category_type. Email unik tanpa membedakan kapital. Nama dompet unik per pemilik dan nama kategori unik per pemilik serta tipe. Satu kategori pengeluaran hanya memiliki satu anggaran per pemilik per bulan.
 
@@ -125,4 +130,36 @@ Jika Node.js belum mempercayai CA Supabase, simpan [sertifikat publik resmi](htt
 
 Gunakan JSON. Nama 2–100 karakter dan kata sandi minimal 8 karakter, maksimal 72 byte UTF-8. Semua POST autentikasi memerlukan header X-FinTrack-CSRF bernilai 1. Browser harus memakai origin yang terdaftar dan mengaktifkan withCredentials. Simpan data.accessToken di memori dan kirim Authorization dengan skema Bearer. Cookie HttpOnly otomatis dikirim ke jalur autentikasi dan memakai Secure di produksi. Database hanya menyimpan hash refresh token. Rotasi mencabut akses lama. Frontend perlu menyatukan permintaan refresh bersamaan.
 
-Pembatasan berlaku per IP selama 15 menit pada setiap proses Express. Batasnya 10 registrasi, 10 login gagal, 60 refresh dan 60 logout. Sebelum deployment multi-instance, siapkan penyimpanan bersama dan verifikasi konfigurasi proxy. Berikutnya Phase 04 untuk dompet pribadi.
+Pembatasan berlaku per IP selama 15 menit pada setiap proses Express. Batasnya 10 registrasi, 10 login gagal, 60 refresh dan 60 logout. Sebelum deployment multi-instance, siapkan penyimpanan bersama dan verifikasi konfigurasi proxy.
+
+## Phase 04 — Dompet pribadi
+
+### Minggu 2 — Implementasi dan pengujian dompet
+
+- [x] Lima endpoint dompet menggunakan sesi aktif dan pool Sequelize yang sama dengan autentikasi. Setiap operasi dibatasi oleh ID pengguna dari sesi, termasuk untuk admin.
+- [x] npm test lulus 54/54 dalam tujuh suite, termasuk 26 tes dompet.
+- [x] npm run test:supabase lulus untuk autentikasi dan dompet. Uji pengembangan memakai dua akun acak. Akun kedua sementara diberi peran admin untuk memastikan isolasi akun. Kedua akun dan data uji telah dibersihkan.
+
+Gunakan header Authorization dengan nilai Bearer diikuti spasi dan access token. Kirim body sebagai JSON.
+
+| Metode | Endpoint | Fungsi |
+| --- | --- | --- |
+| POST | /api/v1/wallets | Membuat dompet dengan nama, tipe dan saldo awal opsional |
+| GET | /api/v1/wallets | Daftar dompet terbaru beserta saldo dan pagination |
+| GET | /api/v1/wallets/:id | Detail berdasarkan UUID |
+| PATCH | /api/v1/wallets/:id | Mengubah name atau type |
+| DELETE | /api/v1/wallets/:id | Menghapus dompet tanpa transaksi |
+
+Contoh body pembuatan dompet
+
+```json
+{ "name": "Dompet harian", "type": "cash", "balance": "150000.00" }
+```
+
+Nama 1–100 karakter harus unik per pemilik tanpa membedakan kapital. Tipe yang tersedia adalah cash, bank dan e_wallet. Saldo awal default 0.00 dan boleh negatif. Gunakan string desimal dengan maksimal 17 digit sebelum titik dan dua digit sesudahnya. Bilangan bulat aman JavaScript juga diterima. Perubahan saldo berikutnya mengikuti transaksi. Nominal dalam respons menggunakan string.
+
+Contoh pencarian dengan GET /api/v1/wallets?search=harian&type=cash&page=1&limit=10. Pencarian nama tidak membedakan kapital dan memperlakukan % serta _ sebagai teks. Halaman awal 1 dengan 10 item, maksimal 100 per halaman. Hasil tersedia di data.items dan data.pagination memuat page, limit, total serta totalPages.
+
+Respons 400 menunjukkan input tidak valid, 401 sesi tidak valid, 403 akun tidak aktif, 404 dompet tidak ada atau milik akun lain, dan 409 konflik nama atau penghapusan dompet yang masih memiliki transaksi. Pengujian Supabase memverifikasi bahwa saldo 12345.75 berubah menjadi 12300.25 setelah pengeluaran 45.50 dan kembali ke nilai awal setelah transaksi dihapus.
+
+Tahap berikutnya adalah Phase 05 untuk kategori pemasukan dan pengeluaran.

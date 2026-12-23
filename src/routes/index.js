@@ -8,4 +8,6 @@ router.use('/health', healthRoutes);
 
 router.use('/auth', require('./auth.routes'));
 
+router.use('/wallets', require('./wallet.routes'));
+
 module.exports = router;

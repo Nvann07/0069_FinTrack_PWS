@@ -53,6 +53,9 @@ async function run() {
         assert.equal((await me(session)).body.data.name, 'Nama Baru');
         console.log('Lulus baca profil dan pembatasan perubahan');
 
+        stage = 'dompet';
+        await require('./supabase-wallets').exerciseWallets(db, user, session);
+
         stage = 'rotasi';
         const pair = await Promise.all([1, 2].map(() => post('refresh').set('Cookie', cookie(session))));
         assert.deepEqual(pair.map(r => r.status).sort(), [200, 401]);

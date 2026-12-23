@@ -1,13 +1,12 @@
 const { Op, fn, col, where } = require('sequelize');
-const { connect } = require('../config/database');
-const { initModels } = require('../models');
+const { getDatabase } = require('../models/database');
 
 let store;
 
 function repository() {
     if (store) return store;
-    const db = connect();
-    const { User, RefreshToken } = initModels(db);
+    const db = getDatabase();
+    const { User, RefreshToken } = db.models;
     const active = () => ({ revokedAt: null, expiresAt: { [Op.gt]: new Date() } });
     store = {
         db,
