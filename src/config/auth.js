@@ -1,5 +1,5 @@
 function authConfig(env = process.env) {
-    const secure = env.NODE_ENV === 'production';
+    const secure = env.NODE_ENV === 'production' || (env.VERCEL === '1' && env.VERCEL_ENV !== 'development');
     const sameSite = env.COOKIE_SAME_SITE || 'lax';
     const raw = env.JWT_SECRET || '';
     const secret = Buffer.from(raw, /^[a-f0-9]{64}$/i.test(raw) ? 'hex' : 'utf8');

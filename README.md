@@ -230,3 +230,8 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 
 - [x] [Laporan pengujian aktual](docs/pengujian-phase-09.md) mencakup cara reproduksi, data uji, hasil dan batas pengujian. Regresi akhir lulus untuk Jest, Supabase dan Newman. Tautan berkas dokumentasi sudah diperiksa.
 - [ ] Phase 10, persiapan deployment dan UCP 2. Push serta deployment memerlukan persetujuan pemilik proyek.
+
+## Minggu 2 — Phase 10A, persiapan Vercel
+
+- [x] Validasi konfigurasi produksi saat aplikasi dimuat, HTTPS untuk origin yang diizinkan, cookie Secure, satu hop proxy khusus Vercel dan pemuatan CA publik dari DB_CA_CERT.
+- [x] npm test lulus 164/164. Uji baca-saja dari komputer pengembangan ke Transaction Pooler Supabase berhasil dengan konfigurasi produksi simulasi, verifikasi TLS aktif dan batas dua koneksi per instance. Belum ada deployment.

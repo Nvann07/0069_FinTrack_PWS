@@ -2,6 +2,8 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 
+const config = require('./config/env');
+if (config.nodeEnv === 'production') require('./config/production').checkProduction();
 const routes = require('./routes');
 const {
     notFound,
@@ -9,10 +11,11 @@ const {
 } = require('./middlewares/error.middleware');
 
 const app = express();
+if (config.vercel) app.set('trust proxy', 1);
 
 // Middleware keamanan dan parsing request
 app.use(helmet());
-app.use(cors({ origin: require('./config/env').origins, credentials: true }));
+app.use(cors({ origin: config.origins, credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({
     extended: true,
