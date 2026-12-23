@@ -50,7 +50,7 @@ Gunakan Node.js 24 dan npm ci. Salin .env.example ke .env hanya jika belum ada. 
 
 ## Rencana pengembangan full-stack
 
-Backend Express tetap di root. Phase 01–09 mencakup 37 operasi REST, dokumentasi dan pengujian. Phase 10 direncanakan untuk persiapan deployment dan UCP 2. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
+Backend Express tetap di root. Phase 01–09 mencakup 37 operasi REST, dokumentasi dan pengujian. Phase 10A menyiapkan backend Vercel. Deployment dan UCP 2 masih menunggu tahap berikutnya. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
 
 | Tahap | Rencana frontend di frontend/ | Status |
 | --- | --- | --- |
@@ -229,7 +229,7 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 ### Minggu 2 — Penutupan Phase 09
 
 - [x] [Laporan pengujian aktual](docs/pengujian-phase-09.md) mencakup cara reproduksi, data uji, hasil dan batas pengujian. Regresi akhir lulus untuk Jest, Supabase dan Newman. Tautan berkas dokumentasi sudah diperiksa.
-- [ ] Phase 10, persiapan deployment dan UCP 2. Push serta deployment memerlukan persetujuan pemilik proyek.
+- [ ] Phase 10B dan UCP 2. Push serta deployment memerlukan persetujuan pemilik proyek.
 
 ## Minggu 2 — Phase 10A, persiapan Vercel
 
@@ -247,3 +247,9 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 - [x] Mode produksi menggunakan penghitung bersama melalui PostgreSQL. Alamat IP diubah menjadi kunci HMAC per operasi. Development tetap memakai penghitung proses.
 - [x] npm test lulus 169/169. Skrip tests/supabase-limits.js menguji dua store pada transaksi yang sama, perbedaan endpoint, pengurangan, reset dan kedaluwarsa. Migration naik dan turun serta rollback berhasil. Skema internal dipastikan tidak ada sesudah tes.
 - [ ] Sebelum menjalankan autentikasi produksi, terapkan migration 20261223000500-auth-limits.js ke database tujuan. Build tidak menjalankan migration.
+
+### Minggu 2 — Verifikasi akhir Phase 10A
+
+- [x] [Panduan Vercel dan Supabase](docs/deployment-vercel.md) memuat konfigurasi, pengecekan, langkah migrasi, demo dan pemulihan.
+- [x] Build lokal dan regresi Supabase lulus. npm test lulus 170/170 dalam 18 suite. Chrome headless memuat 37 operasi dari paket akhir.
+- [ ] npm run check:vercel mengembalikan kode 2 karena satu migration penghitung produksi masih tertunda. Koneksi TLS berhasil. Tidak ada perubahan skema permanen selama Phase 10A. Push dan deployment menunggu persetujuan terpisah.

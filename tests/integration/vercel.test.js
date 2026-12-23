@@ -7,6 +7,7 @@ const { build } = require('../../deployment/vercel/build');
 
 const original = process.env;
 let app;
+let store;
 beforeAll(() => {
     process.env = {
         ...original, NODE_ENV: 'production', VERCEL: '1', VERCEL_ENV: 'production',
@@ -14,7 +15,10 @@ beforeAll(() => {
         DATABASE_URL: 'postgresql://tester:' + randomBytes(16).toString('hex') + '@test.pooler.supabase.com:6543/postgres',
         JWT_SECRET: randomBytes(32).toString('hex'), DB_CA_CERT: '', COOKIE_SAME_SITE: 'lax',
     };
-    jest.isolateModules(() => { app = require('../../src/app'); });
+    jest.isolateModules(() => {
+        store = require('../../src/repositories/rate-limit.store').PostgresStore;
+        app = require('../../src/app');
+    });
 });
 afterAll(() => { process.env = original; });
 
@@ -52,4 +56,18 @@ test('Origin frontend dan Swagger produksi diizinkan, origin asing ditolak', asy
     }
     await request(app).post('/api/v1/auth/logout').set('Origin', 'https://asing.invalid')
         .set('X-FinTrack-CSRF', '1').expect(403);
+});
+
+test('Batas produksi membaca IP dari satu proxy dan menolak percobaan ke-11', async () => {
+    const hit = jest.spyOn(store.prototype, 'increment').mockResolvedValue({
+        totalHits: 11, resetTime: new Date(Date.now() + 60000),
+    });
+    try {
+        await request(app).post('/api/v1/auth/login')
+            .set('Origin', 'https://backend.example.org').set('X-FinTrack-CSRF', '1')
+            .set('X-Forwarded-For', '192.0.2.99, 192.0.2.7').send({}).expect(429);
+        expect(hit).toHaveBeenCalledWith('192.0.2.7');
+    } finally {
+        hit.mockRestore();
+    }
 });

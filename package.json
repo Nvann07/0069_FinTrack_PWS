@@ -15,7 +15,8 @@
     "db:unseed": "sequelize-cli db:seed:undo:all",
     "test:db": "node tests/postgres.js",
     "test:supabase": "node tests/supabase.js",
-    "build": "node deployment/vercel/build.js"
+    "build": "node deployment/vercel/build.js",
+    "check:vercel": "node deployment/vercel/check.js"
   },
   "keywords": [],
   "author": "",
