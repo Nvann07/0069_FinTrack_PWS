@@ -37,7 +37,12 @@ test('Semua referensi aset Swagger berasal dari hasil build atau route inisialis
         const page = await request(app).get('/api-docs/').expect(200);
         const urls = [...page.text.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
         expect(urls.sort()).toEqual([...assets.map(asset => '/swagger-assets/' + asset), '/api-docs/swagger-ui-init.js'].sort());
-        for (const asset of assets) expect(fs.statSync(path.join(output, asset)).size).toBeGreaterThan(0);
+        for (const asset of assets) {
+            const size = fs.statSync(path.join(output, asset)).size;
+            expect(size).toBeGreaterThan(0);
+            await request(app).get('/swagger-assets/' + asset).expect(200).expect('Content-Length', String(size));
+        }
+        await request(app).get('/swagger-assets/package.json').expect(404);
         await request(app).get('/api-docs').expect(200);
         await request(app).get('/api-docs/swagger-ui-init.js').expect(200).expect(/api-docs.json/);
         const doc = await request(app).get('/api-docs.json').expect(200);

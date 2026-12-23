@@ -1,6 +1,6 @@
 # FinTrack — panduan backend Vercel dan Supabase
 
-Phase 10A mencakup persiapan dan verifikasi lokal. Belum ada proyek yang ditautkan, push, deployment, atau perubahan permanen pada skema Supabase dalam tahap ini. Sebelum Phase 10B, selesaikan migration penghitung autentikasi pada database tujuan. Perintah deployment pertama Vercel dapat langsung memublikasikan aplikasi ke produksi.
+Backend produksi tersedia di [FinTrack](https://fintrack-pws.vercel.app/api-docs/). Hasil Phase 10A di bawah mencatat keadaan sebelum deployment.
 
 ## Konfigurasi proyek
 
@@ -49,7 +49,7 @@ npm run check:vercel
 
 Pemeriksaan terakhir membuat simulasi environment produksi di memori, memverifikasi konfigurasi dan membaca metadata database. Jika VERCEL_URL belum ada, pemeriksaan memakai origin contoh. Kode 0 berarti tabel pembatasan dan migration ditemukan. Kode 1 menandakan konfigurasi atau koneksi bermasalah. Kode 2 menandakan prasyarat database belum lengkap. Pemeriksaan ini tidak menautkan proyek dan tidak memverifikasi URL publik.
 
-## Langkah Phase 10B setelah persetujuan
+## Prosedur deployment Phase 10B
 
 1. Pastikan proyek Supabase tujuan benar. Periksa backup dan migration yang sudah diterapkan. Gunakan [Session Pooler port 5432 untuk migration dan Transaction Pooler port 6543 untuk runtime](https://supabase.com/docs/guides/database/connecting-to-postgres). Siapkan URI Session Pooler dalam DATABASE_URL untuk proses CLI melalui konfigurasi rahasia lokal. Jangan memasukkan password di riwayat terminal.
 2. Jalankan npm run db:status. Untuk proyek FinTrack yang sudah diuji, tiga migration pertama sudah aktif dan hanya 20261223000500-auth-limits.js yang tertunda. Periksa perbedaan sebelum menerapkan perubahan.
@@ -79,3 +79,11 @@ Vercel menjadi satu-satunya hop proxy tepercaya dalam konfigurasi ini. [Dokument
 - Builder @vercel/express 39.0.0 berjalan lokal di salinan tanpa .env. Paket Node.js 24 memuat src/app.js, pg dan bcrypt. Health dan dokumentasi mengembalikan 200, transaksi anonim 401. Chrome headless merender 37 operasi melalui HTTP lokal dengan simulasi penyajian aset CDN.
 - Uji dua store PostgreSQL dilakukan dalam satu transaksi yang dibatalkan. Skema internal tidak tersisa. npm run check:vercel berhasil melakukan koneksi TLS dan mengembalikan kode 2 karena satu migration belum diterapkan.
 - Belum ada verifikasi domain publik, CDN Vercel aktual, konkurensi lintas instance produksi, atau cookie lintas situs frontend. Tahap 10B belum dijalankan.
+
+## Hasil Phase 10B pada 24 Desember 2026
+
+Proyek fintrack-pws memakai Node.js 24.x. Pemeriksaan Supabase lulus dengan kode 0. Tidak ada migration yang perlu dijalankan.
+
+Pola /docs/ dalam .vercelignore hanya mengecualikan dokumentasi di root agar src/docs tetap tersedia. Jika permintaan aset diteruskan ke Express, rute di src/docs/swagger.js melayani lima berkas yang sama dengan build dari src/docs/assets.js.
+
+Health produksi, halaman Swagger, lima aset, skrip inisialisasi, dan JSON dengan 37 operasi mengembalikan HTTP 200. Transaksi anonim menghasilkan 401 dengan no-store. Login dari origin asing menghasilkan 403 dan formulir kosong dari origin produksi menghasilkan 400. Login akun nyata, rotasi cookie dan hak admin belum diuji pada domain publik.

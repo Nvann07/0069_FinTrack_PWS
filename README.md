@@ -229,7 +229,7 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 ### Minggu 2 — Penutupan Phase 09
 
 - [x] [Laporan pengujian aktual](docs/pengujian-phase-09.md) mencakup cara reproduksi, data uji, hasil dan batas pengujian. Regresi akhir lulus untuk Jest, Supabase dan Newman. Tautan berkas dokumentasi sudah diperiksa.
-- [ ] Phase 10B dan UCP 2. Push serta deployment memerlukan persetujuan pemilik proyek.
+- [ ] UCP 2. Hasil deployment Phase 10B tercatat di bawah.
 
 ## Minggu 2 — Phase 10A, persiapan Vercel
 
@@ -246,10 +246,15 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 
 - [x] Mode produksi menggunakan penghitung bersama melalui PostgreSQL. Alamat IP diubah menjadi kunci HMAC per operasi. Development tetap memakai penghitung proses.
 - [x] npm test lulus 169/169. Skrip tests/supabase-limits.js menguji dua store pada transaksi yang sama, perbedaan endpoint, pengurangan, reset dan kedaluwarsa. Migration naik dan turun serta rollback berhasil. Skema internal dipastikan tidak ada sesudah tes.
-- [ ] Sebelum menjalankan autentikasi produksi, terapkan migration 20261223000500-auth-limits.js ke database tujuan. Build tidak menjalankan migration.
+- [x] Migration 20261223000500-auth-limits.js terdeteksi pada pemeriksaan Phase 10B.
 
 ### Minggu 2 — Verifikasi akhir Phase 10A
 
 - [x] [Panduan Vercel dan Supabase](docs/deployment-vercel.md) memuat konfigurasi, pengecekan, langkah migrasi, demo dan pemulihan.
 - [x] Build lokal dan regresi Supabase lulus. npm test lulus 170/170 dalam 18 suite. Chrome headless memuat 37 operasi dari paket akhir.
-- [ ] npm run check:vercel mengembalikan kode 2 karena satu migration penghitung produksi masih tertunda. Koneksi TLS berhasil. Tidak ada perubahan skema permanen selama Phase 10A. Push dan deployment menunggu persetujuan terpisah.
+- Saat Phase 10A berakhir, satu migration masih tertunda.
+
+### Phase 10B ? Backend produksi (24 Desember 2026)
+
+- [x] [Health](https://fintrack-pws.vercel.app/api/v1/health) dan [Swagger UI](https://fintrack-pws.vercel.app/api-docs/) aktif. [OpenAPI](https://fintrack-pws.vercel.app/api-docs.json) memuat 37 operasi.
+- [x] Pemeriksaan Supabase melalui TLS lulus tanpa migration tertunda. Build dan 170 tes lokal lulus.

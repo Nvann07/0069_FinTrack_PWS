@@ -5,7 +5,7 @@ coverage/
 node_modules/
 tests/
 postman/
-docs/
+/docs/
 frontend/
 gateway/
 public/swagger-assets/

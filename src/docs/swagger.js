@@ -19,7 +19,11 @@ function mountDocs(app, vercel) {
     app.get('/api-docs.json', (req, res) => res.json(specification));
     app.get('/api-docs', (req, res) => res.type('html').send(html));
     app.get('/api-docs/swagger-ui-init.js', (req, res) => res.type('js').send(init));
-    if (!vercel) {
+    if (vercel) {
+        for (const [name, file] of Object.entries(require('./assets'))) {
+            app.get('/swagger-assets/' + name, (req, res) => res.sendFile(file));
+        }
+    } else {
         app.use('/swagger-assets', swagger.serve);
         app.use('/api-docs', swagger.serve);
     }
