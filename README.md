@@ -211,3 +211,8 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 - [x] GET /api/v1/admin/users mendukung search berdasarkan nama atau email, status active/inactive, page dan limit. GET /api/v1/admin/users/:id hanya menampilkan atribut akun. PATCH /api/v1/admin/users/:id/status menerima isActive berupa boolean. Admin tidak bisa menonaktifkan akun sendiri.
 - [x] Akun dikunci sebelum rotasi sesi dan penonaktifan. Semua sesi dicabut saat akun dinonaktifkan. Aktivasi kembali memerlukan login baru.
 - [x] npm test lulus 137/137. Integrasi Supabase memverifikasi RBAC, pencarian, filter status, batas data respons, penonaktifan, aktivasi dan penolakan sesi lama setelah aktivasi.
+
+## Minggu 2 — Phase 09, dokumentasi API dan regresi
+
+- [x] Jalankan npm run dev lalu buka [Swagger UI](http://localhost:3000/api-docs/) atau [OpenAPI JSON](http://localhost:3000/api-docs.json). Ganti port jika PORT berbeda. Untuk produksi tambahkan origin API sendiri ke CORS_ORIGINS jika Swagger dipakai untuk mencoba autentikasi.
+- [x] npm test lulus 141/141. Parser OpenAPI memvalidasi 37 operasi. Supertest memeriksa dokumen JSON, halaman Swagger, aset, penolakan akses anonim dan header anti-cache.

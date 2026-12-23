@@ -1,5 +1,5 @@
 const { rateLimit } = require('express-rate-limit');
-const { origins } = require('../config/env');
+const { origins, nodeEnv, port } = require('../config/env');
 const { authenticate } = require('../services/auth.service');
 const { errorResponse } = require('../utils/response');
 
@@ -14,7 +14,8 @@ async function requireAuth(req, res, next) {
 function protectRequest(req, res, next) {
     res.set('Cache-Control', 'no-store');
     const origin = req.get('Origin');
-    if ((origin && !origins.includes(origin)) ||
+    const localDocs = nodeEnv !== 'production' && origin === 'http://localhost:' + port;
+    if ((origin && !localDocs && !origins.includes(origin)) ||
         (req.method === 'POST' && req.get('X-FinTrack-CSRF') !== '1')) {
         return errorResponse(res, 403, 'Permintaan ditolak oleh perlindungan CSRF');
     }
