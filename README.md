@@ -254,7 +254,7 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 - [x] Build lokal dan regresi Supabase lulus. npm test lulus 170/170 dalam 18 suite. Chrome headless memuat 37 operasi dari paket akhir.
 - Saat Phase 10A berakhir, satu migration masih tertunda.
 
-### Phase 10B ? Backend produksi (24 Desember 2026)
+### Phase 10B - Backend produksi (24 Desember 2026)
 
 - [x] [Health](https://fintrack-pws.vercel.app/api/v1/health) dan [Swagger UI](https://fintrack-pws.vercel.app/api-docs/) aktif. [OpenAPI](https://fintrack-pws.vercel.app/api-docs.json) memuat 37 operasi.
 - [x] Pemeriksaan Supabase melalui TLS lulus tanpa migration tertunda. Build dan 170 tes lokal lulus.
