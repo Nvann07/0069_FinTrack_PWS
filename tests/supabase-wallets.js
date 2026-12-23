@@ -75,7 +75,7 @@ async function exerciseWallets(db, user, session) {
                 await Wallet.destroy({ where: { userId: other.id }, transaction });
                 await other.destroy({ transaction });
             }
-            for (const model of [Transaction, Budget, Category, Wallet]) {
+            for (const model of [Transaction, Budget, db.models.SavingGoal, Category, Wallet]) {
                 await model.destroy({ where, transaction });
             }
         });

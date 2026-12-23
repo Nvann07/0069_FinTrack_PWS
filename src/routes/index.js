@@ -14,4 +14,7 @@ router.use('/categories', require('./category.routes'));
 
 router.use('/transactions', require('./transaction.routes'));
 
+router.use('/budgets', require('./budget.routes'));
+router.use('/saving-goals', require('./saving-goal.routes'));
+
 module.exports = router;
