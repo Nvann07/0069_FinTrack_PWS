@@ -1,4 +1,3 @@
-
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -13,7 +12,7 @@ const app = express();
 
 // Middleware keamanan dan parsing request
 app.use(helmet());
-app.use(cors());
+app.use(cors({ origin: require('./config/env').origins }));
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({
     extended: true,
