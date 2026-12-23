@@ -74,3 +74,12 @@ Backend Express tetap di root. Setelah database, prioritas berikutnya adalah aut
 | 15 | Tes menyeluruh, persiapan demo dan deployment dengan persetujuan | Direncanakan |
 
 Dokumentasi perancangan dibatasi pada ERD dan Use Case Diagram. Pemilik proyek memutuskan untuk tidak membuat SRS formal. Belum ada konfirmasi bahwa dosen menghapus persyaratan tersebut.
+
+### Minggu 2 — Phase 02, koneksi PostgreSQL
+
+- [x] Konfigurasi Sequelize dan Sequelize CLI, validasi kredensial, TLS wajib di produksi dan nama database berakhiran _test untuk lingkungan test.
+- [x] Sebelas tes Jest lulus. Sequelize CLI berhasil memeriksa status migration pada klaster PostgreSQL 18 sementara.
+
+Untuk pengembangan, siapkan database PostgreSQL kosong dan role pemilik skema. Isi DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD dan DB_SSL pada .env lokal. Hindari menyimpan rahasia di Git. Gunakan npm run db:status untuk memeriksa koneksi. Gunakan NODE_EXTRA_CA_CERTS jika sertifikat server memakai CA privat.
+
+Untuk tes terisolasi, sediakan initdb, pg_ctl dan createdb di PATH atau atur $env:PG_BIN di PowerShell ke direktori bin PostgreSQL. Jalankan npm run test:db dengan akun nonadministrator. Skrip membuat klaster sementara di loopback, menggunakan kata sandi acak, lalu menghentikan dan membersihkannya.

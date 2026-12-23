@@ -2,12 +2,18 @@
   "name": "0069_fintrack_pws",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "src/app.js",
   "scripts": {
     "test": "jest --runInBand",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
-    "test:coverage": "jest --coverage --runInBand"
+    "test:coverage": "jest --coverage --runInBand",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:undo": "sequelize-cli db:migrate:undo",
+    "db:status": "sequelize-cli db:migrate:status",
+    "db:seed": "sequelize-cli db:seed:all",
+    "db:unseed": "sequelize-cli db:seed:undo:all",
+    "test:db": "node tests/postgres.js"
   },
   "keywords": [],
   "author": "",
