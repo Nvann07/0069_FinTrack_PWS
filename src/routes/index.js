@@ -12,4 +12,6 @@ router.use('/wallets', require('./wallet.routes'));
 
 router.use('/categories', require('./category.routes'));
 
+router.use('/transactions', require('./transaction.routes'));
+
 module.exports = router;

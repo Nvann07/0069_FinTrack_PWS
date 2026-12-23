@@ -10,12 +10,10 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 - Pengelolaan dompet pribadi.
 - Pengelolaan kategori pemasukan dan pengeluaran.
 
+- Pengelolaan transaksi keuangan.
+
 ## Fitur yang direncanakan
 
-
-
-
-- Pengelolaan transaksi keuangan.
 - Pengelolaan anggaran.
 - Pengelolaan target tabungan.
 - Monitoring dan laporan keuangan.
@@ -191,4 +189,8 @@ Contoh pencarian dengan GET /api/v1/categories?search=trans&type=expense&page=1&
 
 Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, serta kategori yang tidak ditemukan atau milik akun lain 404. Nama ganda untuk tipe yang sama menghasilkan 409. Kategori yang digunakan transaksi atau anggaran tetap bisa diganti namanya. Perubahan tipe dan penghapusan kategori tersebut menghasilkan 409 untuk menjaga konsistensi riwayat.
 
-Tahap berikutnya adalah Phase 06 untuk pengelolaan transaksi.
+## Minggu 2 — Phase 06, transaksi
+
+- [x] CRUDS di /api/v1/transactions. Kirim walletId, categoryId, transactionDate (YYYY-MM-DD), amount positif dan description opsional. Gunakan string desimal untuk pecahan. Tipe mengikuti kategori. PATCH dapat memindahkan transaksi. Saldo diperbarui oleh trigger dalam operasi yang sama.
+- [x] Filter inklusif from dan to, walletId, categoryId, type, pencarian deskripsi dengan search, page dan limit. Detail dan daftar menyertakan Wallet dan Category.
+- [x] npm test lulus 103/103. Pengujian Supabase membuktikan isolasi pengguna dan admin, rollback saat saldo melampaui kapasitas dan pemindahan ke dompet lain. Tiga pemasukan bersamaan masing-masing 100.25 menghasilkan 300.75. Saldo kembali ke 0.00 setelah penghapusan.

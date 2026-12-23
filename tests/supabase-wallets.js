@@ -54,6 +54,7 @@ async function exerciseWallets(db, user, session) {
         assert.equal(updated.body.data.name, input.name);
         assert.equal(updated.body.data.type, 'e_wallet');
         await require('./supabase-categories').exerciseCategories(db, session, second, other, wallet);
+        await require('./supabase-finance').exerciseFinance(db, session, second, other, wallet, cash.body.data);
         const category = await Category.create({ ...where, name: 'Uji', type: 'expense' });
         const item = await Transaction.create({
             ...where, categoryId: category.id, walletId: wallet.id,
