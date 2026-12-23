@@ -1,0 +1,87 @@
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  min-height: 100dvh;
+}
+.art,
+.access {
+  position: relative;
+  padding: clamp(36px, 5vw, 86px);
+  min-height: 670px;
+  display: flex;
+  flex-direction: column;
+}
+.art {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 85%, #363639, transparent 52%), #111113;
+  color: white;
+}
+.art .logo img {
+  filter: invert(1);
+}
+.intro {
+  margin: auto 0;
+  transform: translateY(-45%);
+  position: relative;
+  z-index: 1;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ccc;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(34px, 4.3vw, 88px);
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  font-weight: 600;
+  margin-top: 22px;
+}
+h1 span {
+  color: #a7a7ab;
+}
+.art svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 51%;
+}
+footer {
+  color: #76767d;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.art footer {
+  color: #ccc;
+}
+.access {
+  align-items: center;
+}
+.access .logo,
+header {
+  display: none;
+}
+.access form {
+  width: min(100%, 385px);
+  margin: auto;
+}
+.access h2 + p {
+  margin: 10px 0 34px;
+  font-size: 16px;
+}
+.switch {
+  text-align: center;
+  margin: 25px 0;
+  color: #707077;
+}
+.switch button,
+.link {
+  color: #17171a;
+}

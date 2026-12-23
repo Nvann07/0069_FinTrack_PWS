@@ -1,6 +1,27 @@
 # FinTrack Web
 
-[Buka aplikasi](https://fintrack-web-0069.vercel.app/) · [Swagger](https://fintrack-pws.vercel.app/api-docs/)
+[Buka aplikasi](https://fintrack-v7.vercel.app/) · [Swagger](https://fintrack-pws.vercel.app/api-docs/)
+
+## Peta kode
+
+Semua jalur berikut relatif terhadap **frontend/src/**. Mulai dari **main.jsx** untuk melihat cara React dijalankan. **App.jsx** mengelola sesi dan halaman aktif. **pages/Workspace.jsx** mengambil data sesuai menu yang dipilih.
+
+| Bagian yang ingin diubah | Lokasi |
+| --- | --- |
+| Menu, ikon, dan judul halaman | config/navigation.js |
+| Sidebar dan menu ponsel | layout/Navigation.jsx |
+| Logo | components/Logo.jsx |
+| Login dan pendaftaran | features/auth/LoginPage.jsx |
+| Ringkasan, grafik, dan laporan | features/dashboard/Overview.jsx |
+| Satu baris transaksi | features/transactions/TransactionRow.jsx |
+| Daftar data, aksi, dan pagination | features/records/RecordList.jsx |
+| Form tambah dan edit | features/records/RecordEditor.jsx |
+| Kolom formulir, label, dan jenis data | config/records.js |
+| Permintaan HTTP dan pembaruan sesi | services/api.js |
+| Format rupiah dan tanggal | utils/format.js |
+| Gaya per bagian dan tampilan ponsel | styles/index.css dan berkas yang diimpor di dalamnya |
+
+Dompet, kategori, transaksi, anggaran, dan tabungan memakai formulir bersama. Untuk mengubah label nominal, cari nama kolom di **config/records.js**. Untuk mengubah tampilan input, buka **features/records/RecordEditor.jsx**. Folder **dist/** dibuat otomatis setiap kali build.
 
 ## Menjalankan di komputer sendiri
 
@@ -27,7 +48,7 @@ Buka http://localhost:5173 dan pastikan origin ini diizinkan oleh backend pengem
 
 Proyek Vercel fintrack-web-0069 menggunakan root frontend, preset Vite, Node.js 24 dan branch main. Backend fintrack-pws memakai root repositori. Jangan mengecualikan frontend di .vercelignore root karena kedua proyek berbagi repositori. Push ke main memicu build keduanya.
 
-Browser memanggil /api/v1 pada origin aplikasi. Vercel meneruskan permintaan ke backend melalui aturan di vercel.json. CORS_ORIGINS backend produksi mencakup https://fintrack-web-0069.vercel.app. Jika domain berubah, ubah allowlist dan deploy ulang backend. Jangan menambahkan wildcard untuk preview. JWT ada di memori. localStorage hanya menyimpan penanda sesi. Refresh memakai cookie HttpOnly dan Secure di produksi.
+Browser memanggil /api/v1 pada origin aplikasi. Vercel meneruskan permintaan ke backend melalui aturan di vercel.json. CORS_ORIGINS backend produksi mencakup https://fintrack-v7.vercel.app dan https://fintrack-web-0069.vercel.app. Jika domain berubah, ubah allowlist dan deploy ulang backend. Jangan menambahkan wildcard untuk preview. JWT ada di memori. localStorage hanya menyimpan penanda sesi. Refresh memakai cookie HttpOnly dan Secure di produksi.
 
 ## Verifikasi 24 Desember 2026
 

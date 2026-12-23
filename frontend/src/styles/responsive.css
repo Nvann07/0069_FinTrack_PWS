@@ -1,0 +1,73 @@
+@media (max-width: 1000px) {
+  aside {
+    display: none;
+    top: 68px;
+    width: 100%;
+  }
+  aside.open {
+    display: flex;
+  }
+  aside .logo {
+    display: none;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 16px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+  .workspace {
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .login {
+    display: block;
+  }
+  .art {
+    display: none;
+  }
+  .access .logo {
+    display: flex;
+    align-self: start;
+  }
+  .access {
+    padding: 32px 7vw;
+    min-height: 100dvh;
+    gap: 38px;
+  }
+  .metrics,
+  .panels {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .workspace {
+    padding: 22px 15px;
+  }
+  article {
+    padding: 18px;
+  }
+  .metrics h3 {
+    margin-top: 8px;
+  }
+  .line {
+    gap: 8px;
+  }
+  .line i {
+    display: none;
+  }
+  .actions {
+    margin-left: auto;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+}

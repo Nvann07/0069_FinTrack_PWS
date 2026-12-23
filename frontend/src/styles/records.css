@@ -1,0 +1,29 @@
+.line {
+  padding: 18px 0;
+  flex-wrap: wrap;
+}
+.line + .line {
+  border-top: 1px solid #eee;
+}
+.line i {
+  border-radius: 12px;
+  background: #f4f4f5;
+  padding: 12px;
+}
+.grow {
+  min-width: 0;
+  flex-basis: 30%;
+}
+.link {
+  margin-top: 20px;
+}
+.actions button {
+  padding: 6px;
+}
+progress {
+  display: block;
+  width: min(100%, 380px);
+  height: 10px;
+  margin: 10px 0;
+  accent-color: #18181b;
+}

@@ -1,0 +1,39 @@
+.metrics,
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.metrics article:first-child {
+  background: #18181b;
+  color: white;
+}
+.metrics h3 {
+  margin-top: 22px;
+  font-size: clamp(20px, 2vw, 36px);
+}
+.panels {
+  grid-template-columns: 1.6fr 1fr;
+}
+.bars {
+  display: flex;
+  gap: 1%;
+  height: 160px;
+  margin: 20px 0 10px;
+  border-bottom: 1px solid #ddd;
+  background: repeating-linear-gradient(#eee 0 1px, transparent 1px 25%);
+}
+.bars div {
+  display: flex;
+  flex: 1;
+  align-items: end;
+}
+.bars i {
+  width: 50%;
+  background: #19191b;
+  border-radius: 3px 3px 0 0;
+}
+.bars i + i {
+  background: #bbb;
+}

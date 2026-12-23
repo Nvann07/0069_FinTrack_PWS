@@ -1,0 +1,71 @@
+label {
+  display: block;
+  margin: 18px 0;
+  font-weight: 550;
+}
+.input,
+input,
+select {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #dcdce1;
+  border-radius: 11px;
+  padding: 0 15px;
+  height: 48px;
+  gap: 12px;
+  width: 100%;
+  font-weight: 400;
+  min-width: 0;
+}
+label .input,
+label > input,
+label select {
+  margin-top: 8px;
+}
+.input input {
+  padding: 0;
+  height: 100%;
+  border: none;
+  outline: 0;
+}
+.input svg {
+  color: #77777d;
+}
+.input:focus-within,
+input:focus,
+select:focus {
+  border-color: #111;
+}
+.input button {
+  height: 100%;
+}
+.primary {
+  background: #151517;
+  color: white;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+}
+form .primary {
+  margin-top: 10px;
+  height: 49px;
+}
+[role="alert"] {
+  color: #a92727;
+  margin: 16px 0;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0006;
+  z-index: 5;
+  padding: 15px;
+}
+.modal {
+  width: min(100%, 440px);
+  max-height: 94dvh;
+  overflow: auto;
+}
