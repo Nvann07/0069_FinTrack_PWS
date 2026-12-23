@@ -117,3 +117,8 @@ test('Pengeluaran di atas anggaran tetap masuk dan dapat dibatalkan', async () =
     await item.destroy();
     expect((await wallet.reload()).balance).toBe('0.00');
 });
+
+test('Seluruh tabel aplikasi membatasi akses role nonpemilik tanpa policy', async () => {
+    const [tables] = await db.query("SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relrowsecurity");
+    expect(tables.map(row => row.relname).sort()).toEqual(Object.values(db.models).map(model => model.tableName).sort());
+});

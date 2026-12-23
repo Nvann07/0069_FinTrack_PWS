@@ -76,6 +76,15 @@ CREATE TABLE saving_goals (
 );
 CREATE INDEX goals_deadline ON saving_goals (user_id, deadline);
 
+-- Jangan beri jeda akses Data API saat bootstrap baru di Supabase.
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE refresh_tokens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wallets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE transactions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE budgets ENABLE ROW LEVEL SECURITY;
+ALTER TABLE saving_goals ENABLE ROW LEVEL SECURITY;
+
 CREATE FUNCTION set_transaction_type() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     SELECT type INTO NEW.category_type FROM categories

@@ -51,7 +51,7 @@ async function run() {
         } finally {
             await db.close();
         }
-        cli('db:migrate:undo');
+        cli('db:migrate:undo:all');
         cli('db:migrate');
         cli('db:migrate:status');
     } finally {

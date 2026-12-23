@@ -67,7 +67,7 @@ Dokumentasi perancangan dibatasi pada ERD dan Use Case Diagram. Pemilik proyek m
 
 Untuk pengembangan, siapkan database PostgreSQL kosong dan role pemilik skema. Isi DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD dan DB_SSL pada .env lokal. Hindari menyimpan rahasia di Git. Gunakan npm run db:status untuk memeriksa koneksi. Gunakan NODE_EXTRA_CA_CERTS jika sertifikat server memakai CA privat.
 
-Untuk tes terisolasi, sediakan initdb, pg_ctl dan createdb di PATH atau atur $env:PG_BIN di PowerShell ke direktori bin PostgreSQL. Jalankan npm run test:db dengan akun nonadministrator. Skrip membuat klaster sementara di loopback, menggunakan kata sandi acak, lalu menghentikan dan membersihkannya.
+Pengembangan saat ini menggunakan Supabase. Skrip test:db lama khusus untuk klaster lokal terisolasi dan tidak digunakan pada alur Supabase.
 
 ### Minggu 2 — Phase 02, skema dan integritas data
 
@@ -97,3 +97,13 @@ Sepakati kontrak autentikasi, lalu implementasikan registrasi, login, rotasi ses
 - [x] Menambahkan middleware requireRole untuk memeriksa status aktif dan peran akun. Middleware mengembalikan 401 tanpa identitas dan 403 jika akun tidak aktif atau peran tidak diizinkan.
 - [x] npm test lulus 20/20 dalam empat suite, termasuk sembilan tes baru pada aplikasi Express khusus pengujian.
 - [ ] Hubungkan middleware ke endpoint setelah autentikasi memuat akun terkini ke req.user. Pemeriksaan kepemilikan data keuangan tetap diperlukan untuk setiap pengguna, termasuk admin.
+
+### Minggu 2 — Supabase dan konfigurasi sesi
+
+- [x] Menyiapkan template Supabase, validasi konfigurasi sesi dan migration Row Level Security (RLS) untuk tujuh tabel. Lulus 22 tes aplikasi dan 12 tes database di PostgreSQL 18 sementara. Selanjutnya 23 tes aplikasi lulus, koneksi TLS ke Supabase berhasil di port 6543 dan migration berhasil di port 5432. RLS telah diverifikasi pada tujuh tabel aplikasi.
+
+Gunakan proyek Supabase khusus FinTrack. Salin URI dari Connect ke DATABASE_URL di .env. Gunakan Session pooler port 5432 untuk migration dan development. Transaction pooler port 6543 dapat digunakan saat runtime. Encode karakter khusus password dalam URI. DATABASE_URL mengutamakan TLS terverifikasi dan menggantikan DB_HOST, DB_USER serta parameter terpisah di luar pengujian. Buat JWT_SECRET dengan perintah di .env.example. Simpan semua rahasia hanya di backend. Jangan memasukkan file .env ke Git.
+
+Gunakan koneksi pemilik tabel untuk migration dan backend. Nonaktifkan Data API bila tidak digunakan sebelum menjalankan migration. Jalankan npm run db:migrate kemudian npm run db:status. RLS aktif tanpa policy klien pada tabel aplikasi. Hindari db:undo di Supabase karena membatalkan migration keamanan akan menonaktifkan RLS. Untuk verifikasi konfigurasi gunakan npm test. Tidak perlu menjalankan seeder di Supabase.
+
+Jika Node.js belum mempercayai CA Supabase, simpan [sertifikat publik resmi](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) sebagai .env.supabase.crt di root. File ini diabaikan Git dan dimuat saat mengakses host Supabase. Verifikasi TLS tetap aktif.
