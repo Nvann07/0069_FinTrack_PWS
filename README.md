@@ -15,6 +15,7 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 - Pengelolaan anggaran dan target tabungan.
 
 - Dashboard dan laporan keuangan.
+- Administrasi akun untuk admin.
 
 ## Teknologi dan target integrasi
 
@@ -204,3 +205,9 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 - [x] GET /api/v1/reports dan /api/v1/dashboard menerima month dan year, year saja atau pasangan from dan to inklusif (maksimal 366 hari). Periode bawaan adalah bulan berjalan di Jakarta. Pembanding menggunakan bulan atau tahun kalender sebelumnya, atau rentang sebelumnya dengan durasi sama.
 - [x] summary dan previous memuat income, expense dan cashflow. categories memisahkan tipe dan kategori. monthly mencakup bulan kosong, daily memuat hari dengan transaksi. Dashboard menambahkan saldo terkini semua dompet, total tabungan terkini, lima transaksi terbaru dalam periode dan progres anggaran untuk seluruh bulan yang bersinggungan dengan periode.
 - [x] npm test lulus 129/129. Di Supabase, pemasukan 100.50 dan pengeluaran 25.25 menghasilkan arus kas 75.25. Pengujian memeriksa tanggal inklusif, perbandingan bulanan, tahun penuh dan isolasi laporan.
+
+### Minggu 2 — Phase 08, administrasi pengguna
+
+- [x] GET /api/v1/admin/users mendukung search berdasarkan nama atau email, status active/inactive, page dan limit. GET /api/v1/admin/users/:id hanya menampilkan atribut akun. PATCH /api/v1/admin/users/:id/status menerima isActive berupa boolean. Admin tidak bisa menonaktifkan akun sendiri.
+- [x] Akun dikunci sebelum rotasi sesi dan penonaktifan. Semua sesi dicabut saat akun dinonaktifkan. Aktivasi kembali memerlukan login baru.
+- [x] npm test lulus 137/137. Integrasi Supabase memverifikasi RBAC, pencarian, filter status, batas data respons, penonaktifan, aktivasi dan penolakan sesi lama setelah aktivasi.

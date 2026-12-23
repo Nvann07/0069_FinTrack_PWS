@@ -16,7 +16,8 @@ function repository() {
         lockSession: (tokenHash, transaction) => RefreshToken.findOne({
             where: { tokenHash, ...active() }, transaction, lock: transaction.LOCK.UPDATE,
         }),
-        getUser: (id, transaction) => User.findByPk(id, { transaction }),
+        sessionOwner: tokenHash => RefreshToken.findOne({ attributes: ['userId'], where: { tokenHash, ...active() } }),
+        lockUser: (id, transaction) => User.findByPk(id, { transaction, lock: transaction.LOCK.UPDATE }),
         sessionUser: async (userId, id) => {
             const session = await RefreshToken.findOne({
                 where: { userId, id, ...active() }, include: [{ model: User, required: true }],

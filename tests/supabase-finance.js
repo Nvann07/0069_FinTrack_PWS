@@ -53,6 +53,8 @@ async function exerciseFinance(db, session, second, other, wallet, cash) {
     await Promise.all(concurrent.map(r => api('delete', 'transactions/' + r.body.data.id).expect(200)));
     assert.equal(await balance(cash.id), '0.00');
     await require('./supabase-planning').exercisePlanning({ api, foreign, income, expense, cash, balance });
+    const actor = await db.models.User.findByPk(userId);
+    await require('./supabase-admin').exerciseAdmin(api, foreign, actor, other);
     console.log('Lulus transaksi, filter, isolasi, pemindahan, rollback dan operasi bersamaan');
 }
 

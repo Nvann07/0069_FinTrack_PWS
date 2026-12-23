@@ -2,7 +2,7 @@
 left to right direction
 skinparam monochrome true
 skinparam shadowing false
-title FinTrack — cakupan Phase 05 dan rencana aplikasi
+title FinTrack — cakupan Phase 08 dan rencana aplikasi
 actor "Pengunjung" as Guest
 actor "Pengguna" as User
 actor "Admin" as Admin
@@ -18,15 +18,17 @@ rectangle "FinTrack" {
     }
     usecase "Mengelola dan mencari dompet sendiri" as Wallet
     usecase "Mengelola dan mencari kategori sendiri" as Category
-    package "Direncanakan" {
+    package "Direncanakan untuk frontend" {
         usecase "Mengatur tema" as Theme
+    }
+    package "Keuangan pribadi" {
         usecase "Memantau dashboard" as Dashboard
-
-
         usecase "Mengelola transaksi" as Tx
         usecase "Memantau dan mengatur anggaran" as Budget
         usecase "Mengelola target tabungan" as Goal
         usecase "Melihat laporan keuangan" as Report
+    }
+    package "Administrasi" {
         usecase "Mencari dan melihat detail akun" as Accounts
         usecase "Mengaktifkan atau menonaktifkan akun" as Status
     }

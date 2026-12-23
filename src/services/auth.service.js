@@ -42,17 +42,26 @@ async function login({ email, password }) {
     if (!match || !user?.isActive) {
         throw Object.assign(new Error('Email atau kata sandi tidak sesuai, atau akun tidak aktif'), { status: 401 });
     }
-    return issue(user);
+    const repo = repository();
+    return repo.db.transaction(async transaction => {
+        const current = await repo.lockUser(user.id, transaction);
+        if (!current?.isActive) throw invalid();
+        return issue(current, transaction);
+    });
 }
 
 async function rotate(token) {
     if (!token) throw invalid();
     const repo = repository();
     return repo.db.transaction(async transaction => {
-        const session = await repo.lockSession(digest(token), transaction);
-        if (!session) throw invalid();
-        const user = await repo.getUser(session.userId, transaction);
+        // Kunci akun sebelum sesi seperti pada penonaktifan untuk menghindari deadlock.
+        const hash = digest(token);
+        const owner = await repo.sessionOwner(hash);
+        if (!owner) throw invalid();
+        const user = await repo.lockUser(owner.userId, transaction);
         if (!user?.isActive) throw invalid();
+        const session = await repo.lockSession(hash, transaction);
+        if (!session || session.userId !== user.id) throw invalid();
         await session.update({ revokedAt: new Date() }, { transaction });
         return issue(user, transaction);
     });

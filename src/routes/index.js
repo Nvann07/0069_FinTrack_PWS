@@ -21,4 +21,6 @@ const { dashboard, reports } = require('./report.routes');
 router.use('/dashboard', dashboard);
 router.use('/reports', reports);
 
+router.use('/admin/users', require('./admin.routes'));
+
 module.exports = router;
