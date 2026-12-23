@@ -1,0 +1,425 @@
+@import "tailwindcss";
+body {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #19191b;
+  background: #f7f7f8;
+  font-size: 14px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  justify-content: center;
+}
+button:hover {
+  opacity: 0.72;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.logo img {
+  width: 35px;
+}
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  min-height: 100dvh;
+}
+.art,
+.access {
+  position: relative;
+  padding: clamp(36px, 5vw, 86px);
+  min-height: 670px;
+  display: flex;
+  flex-direction: column;
+}
+.art {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 85%, #363639, transparent 52%), #111113;
+  color: white;
+}
+.art .logo img {
+  filter: invert(1);
+}
+.intro {
+  margin: auto 0;
+  transform: translateY(-45%);
+  position: relative;
+  z-index: 1;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ccc;
+  font-weight: 600;
+}
+h1 {
+  font-size: clamp(34px, 4.3vw, 88px);
+  letter-spacing: -0.055em;
+  line-height: 1.09;
+  font-weight: 600;
+  margin-top: 22px;
+}
+h1 span {
+  color: #a7a7ab;
+}
+.art svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 51%;
+}
+footer {
+  color: #76767d;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+.art footer {
+  color: #ccc;
+}
+.access {
+  align-items: center;
+}
+.access .logo,
+header {
+  display: none;
+}
+.access form {
+  width: min(100%, 385px);
+  margin: auto;
+}
+h2 {
+  font-size: clamp(28px, 3vw, 39px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+p {
+  color: #686870;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.access h2 + p {
+  margin: 10px 0 34px;
+  font-size: 16px;
+}
+label {
+  display: block;
+  margin: 18px 0;
+  font-weight: 550;
+}
+.input,
+input,
+select {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #dcdce1;
+  border-radius: 11px;
+  padding: 0 15px;
+  height: 48px;
+  gap: 12px;
+  width: 100%;
+  font-weight: 400;
+  min-width: 0;
+}
+label .input,
+label > input,
+label select {
+  margin-top: 8px;
+}
+.input input {
+  padding: 0;
+  height: 100%;
+  border: none;
+  outline: 0;
+}
+.input svg {
+  color: #77777d;
+}
+.input:focus-within,
+input:focus,
+select:focus {
+  border-color: #111;
+}
+.input button {
+  height: 100%;
+}
+.primary {
+  background: #151517;
+  color: white;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+}
+form .primary {
+  margin-top: 10px;
+  height: 49px;
+}
+.switch {
+  text-align: center;
+  margin: 25px 0;
+  color: #707077;
+}
+.switch button,
+.link {
+  color: #17171a;
+}
+[role="alert"] {
+  color: #a92727;
+  margin: 16px 0;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 246px;
+  background: white;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 18px;
+  overflow: auto;
+  z-index: 3;
+}
+aside .logo {
+  margin: 0 12px 40px;
+}
+nav button,
+.account button {
+  width: 100%;
+  justify-content: start;
+  padding: 13px 16px;
+  gap: 15px;
+  color: #62626a;
+  font-weight: 500;
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+nav button:hover {
+  background: #eee;
+}
+nav .selected,
+nav .selected:hover {
+  background: #151517;
+  color: white;
+}
+.account {
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding: 20px 10px 0;
+  overflow-wrap: anywhere;
+}
+.account button {
+  padding-left: 0;
+  margin-top: 12px;
+}
+.workspace {
+  margin-left: 246px;
+  padding: clamp(24px, 4vw, 75px);
+  max-width: 1590px;
+}
+.heading,
+.line,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.heading {
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.heading input {
+  width: auto;
+  height: 43px;
+}
+article,
+.modal {
+  padding: 24px;
+  border-radius: 18px;
+  background: white;
+  border: 1px solid #e7e7ea;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.metrics,
+.panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.metrics article:first-child {
+  background: #18181b;
+  color: white;
+}
+h3 {
+  font-weight: 650;
+  font-size: 19px;
+  letter-spacing: -0.035em;
+}
+.metrics h3 {
+  margin-top: 22px;
+  font-size: clamp(20px, 2vw, 36px);
+}
+.panels {
+  grid-template-columns: 1.6fr 1fr;
+}
+.bars {
+  display: flex;
+  gap: 1%;
+  height: 160px;
+  margin: 20px 0 10px;
+  border-bottom: 1px solid #ddd;
+  background: repeating-linear-gradient(#eee 0 1px, transparent 1px 25%);
+}
+.bars div {
+  display: flex;
+  flex: 1;
+  align-items: end;
+}
+.bars i {
+  width: 50%;
+  background: #19191b;
+  border-radius: 3px 3px 0 0;
+}
+.bars i + i {
+  background: #bbb;
+}
+.line {
+  padding: 18px 0;
+  flex-wrap: wrap;
+}
+.line + .line {
+  border-top: 1px solid #eee;
+}
+.line i {
+  border-radius: 12px;
+  background: #f4f4f5;
+  padding: 12px;
+}
+.grow {
+  min-width: 0;
+  flex-basis: 30%;
+}
+.link {
+  margin-top: 20px;
+}
+.actions button {
+  padding: 6px;
+}
+progress {
+  display: block;
+  width: min(100%, 380px);
+  height: 10px;
+  margin: 10px 0;
+  accent-color: #18181b;
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0006;
+  z-index: 5;
+  padding: 15px;
+}
+.modal {
+  width: min(100%, 440px);
+  max-height: 94dvh;
+  overflow: auto;
+}
+@media (max-width: 1000px) {
+  aside {
+    display: none;
+    top: 68px;
+    width: 100%;
+  }
+  aside.open {
+    display: flex;
+  }
+  aside .logo {
+    display: none;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 16px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+  }
+  .workspace {
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .login {
+    display: block;
+  }
+  .art {
+    display: none;
+  }
+  .access .logo {
+    display: flex;
+    align-self: start;
+  }
+  .access {
+    padding: 32px 7vw;
+    min-height: 100dvh;
+    gap: 38px;
+  }
+  .metrics,
+  .panels {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .heading {
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .workspace {
+    padding: 22px 15px;
+  }
+  article {
+    padding: 18px;
+  }
+  .metrics h3 {
+    margin-top: 8px;
+  }
+  .line {
+    gap: 8px;
+  }
+  .line i {
+    display: none;
+  }
+  .actions {
+    margin-left: auto;
+  }
+  input,
+  select {
+    font-size: 16px;
+  }
+}
