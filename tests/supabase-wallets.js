@@ -7,7 +7,7 @@ const api = (session, method, suffix = '') => request(app)[method]('/api/v1/wall
     .set('Authorization', 'Bearer ' + session.body.data.accessToken);
 
 async function exerciseWallets(db, user, session) {
-    const { User, Wallet, Category, Transaction } = db.models;
+    const { User, Wallet, Category, Transaction, Budget } = db.models;
     const email = 'wallet-' + randomUUID() + '@example.org';
     const password = randomBytes(24).toString('hex');
     const auth = path => request(app).post('/api/v1/auth/' + path).set('X-FinTrack-CSRF', '1');
@@ -53,6 +53,7 @@ async function exerciseWallets(db, user, session) {
         const updated = await own('patch', path).send({ type: 'e_wallet' }).expect(200);
         assert.equal(updated.body.data.name, input.name);
         assert.equal(updated.body.data.type, 'e_wallet');
+        await require('./supabase-categories').exerciseCategories(db, session, second, other, wallet);
         const category = await Category.create({ ...where, name: 'Uji', type: 'expense' });
         const item = await Transaction.create({
             ...where, categoryId: category.id, walletId: wallet.id,
@@ -69,16 +70,19 @@ async function exerciseWallets(db, user, session) {
         await db.transaction(async transaction => {
             const other = await User.findOne({ where: { email }, transaction });
             if (other) {
+                await Category.destroy({ where: { userId: other.id }, transaction });
                 await Wallet.destroy({ where: { userId: other.id }, transaction });
                 await other.destroy({ transaction });
             }
-            for (const model of [Transaction, Category, Wallet]) {
+            for (const model of [Transaction, Budget, Category, Wallet]) {
                 await model.destroy({ where, transaction });
             }
         });
         assert.equal(await User.count({ where: { email } }), 0);
         assert.equal(await Wallet.count({ where }), 0);
-        console.log('Data dompet uji dan akun kedua telah dibersihkan');
+        assert.equal(await Category.count({ where }), 0);
+        assert.equal(await Budget.count({ where }), 0);
+        console.log('Dompet, kategori, anggaran uji dan akun kedua telah dibersihkan');
     }
 }
 

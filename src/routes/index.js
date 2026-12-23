@@ -10,4 +10,6 @@ router.use('/auth', require('./auth.routes'));
 
 router.use('/wallets', require('./wallet.routes'));
 
+router.use('/categories', require('./category.routes'));
+
 module.exports = router;

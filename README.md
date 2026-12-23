@@ -8,12 +8,13 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 
 - Pemeriksaan status, autentikasi, sesi dan profil.
 - Pengelolaan dompet pribadi.
+- Pengelolaan kategori pemasukan dan pengeluaran.
 
 ## Fitur yang direncanakan
 
 
 
-- Pengelolaan kategori.
+
 - Pengelolaan transaksi keuangan.
 - Pengelolaan anggaran.
 - Pengelolaan target tabungan.
@@ -89,7 +90,7 @@ Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan D
 ### Minggu 2 — Dokumentasi perancangan
 
 - [x] [ERD Mermaid](docs/diagrams/erd.mmd) memuat tujuh tabel aplikasi. Pemeriksaan lokal mencocokkan 54 kolom dan sembilan relasi dengan model Sequelize. Tabel metadata internal Sequelize tidak ditampilkan.
-- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan status API, autentikasi dan dompet yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
+- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan status API, autentikasi, dompet dan kategori yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
 
 Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi transaksi dan anggaran ke kategori memakai user_id, category_id dan category_type. Email unik tanpa membedakan kapital. Nama dompet unik per pemilik dan nama kategori unik per pemilik serta tipe. Satu kategori pengeluaran hanya memiliki satu anggaran per pemilik per bulan.
 
@@ -162,4 +163,32 @@ Contoh pencarian dengan GET /api/v1/wallets?search=harian&type=cash&page=1&limit
 
 Respons 400 menunjukkan input tidak valid, 401 sesi tidak valid, 403 akun tidak aktif, 404 dompet tidak ada atau milik akun lain, dan 409 konflik nama atau penghapusan dompet yang masih memiliki transaksi. Pengujian Supabase memverifikasi bahwa saldo 12345.75 berubah menjadi 12300.25 setelah pengeluaran 45.50 dan kembali ke nilai awal setelah transaksi dihapus.
 
-Tahap berikutnya adalah Phase 05 untuk kategori pemasukan dan pengeluaran.
+## Phase 05 — Kategori pribadi
+
+### Minggu 2 — Implementasi dan pengujian kategori
+
+- [x] Lima endpoint kategori dengan autentikasi Bearer, pencarian nama, filter tipe dan pagination. Pengguna dan admin hanya dapat mengakses kategori milik sendiri.
+- [x] npm test lulus 80/80 dalam delapan suite, termasuk 26 tes baru untuk kategori.
+- [x] npm run test:supabase lulus untuk autentikasi, dompet dan kategori. Pengujian memverifikasi pembatasan akses pengguna dan admin, nama unik per tipe, serta proteksi kategori terkait transaksi atau anggaran. Kedua akun sementara dan data uji telah dibersihkan.
+
+| Metode | Endpoint | Fungsi |
+| --- | --- | --- |
+| POST | /api/v1/categories | Membuat kategori dengan name dan type |
+| GET | /api/v1/categories | Menampilkan kategori terbaru terlebih dahulu |
+| GET | /api/v1/categories/:id | Membaca detail berdasarkan UUID |
+| PATCH | /api/v1/categories/:id | Mengubah name, type atau keduanya |
+| DELETE | /api/v1/categories/:id | Menghapus kategori yang belum digunakan |
+
+Contoh body JSON untuk membuat kategori
+
+```json
+{ "name": "Transportasi", "type": "expense" }
+```
+
+Gunakan income untuk pemasukan dan expense untuk pengeluaran. Nama sepanjang 1–100 karakter harus unik per pemilik dan tipe. Perbedaan kapital dan spasi di awal atau akhir nama diabaikan. Nama yang sama dapat digunakan pada dua tipe berbeda.
+
+Contoh pencarian dengan GET /api/v1/categories?search=trans&type=expense&page=1&limit=10. Pencarian memperlakukan % dan _ sebagai teks biasa. Halaman awal 1 dengan 10 item, maksimal 100 per halaman. Respons berisi data.items dan data.pagination dengan page, limit, total dan totalPages.
+
+Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, serta kategori yang tidak ditemukan atau milik akun lain 404. Nama ganda untuk tipe yang sama menghasilkan 409. Kategori yang digunakan transaksi atau anggaran tetap bisa diganti namanya. Perubahan tipe dan penghapusan kategori tersebut menghasilkan 409 untuk menjaga konsistensi riwayat.
+
+Tahap berikutnya adalah Phase 06 untuk pengelolaan transaksi.
