@@ -100,7 +100,7 @@ API menyediakan pemeriksaan status dan enam endpoint autentikasi. Belum ada depl
 
 ### Minggu 2 — Supabase dan konfigurasi sesi
 
-- [x] Menyiapkan template Supabase, validasi konfigurasi sesi dan migration Row Level Security (RLS) untuk tujuh tabel. Lulus 22 tes aplikasi dan 12 tes database di PostgreSQL 18 sementara. Selanjutnya 23 tes aplikasi lulus, koneksi TLS ke Supabase berhasil di port 6543 dan migration berhasil di port 5432. RLS telah diverifikasi pada tujuh tabel aplikasi.
+- [x] Menyiapkan template Supabase, validasi konfigurasi sesi dan migration Row Level Security (RLS) untuk tujuh tabel. Lulus 22 tes aplikasi dan 12 tes database di PostgreSQL 18 sementara. Selanjutnya 23 tes aplikasi lulus, koneksi TLS ke Supabase berhasil di port 6543 dan migration berhasil di port 5432. Ketiga migration berstatus up. RLS telah diverifikasi pada tujuh tabel aplikasi dan tabel internal SequelizeMeta.
 
 Gunakan proyek Supabase khusus FinTrack. Salin URI dari Connect ke DATABASE_URL di .env. Gunakan Session pooler port 5432 untuk migration dan development. Transaction pooler port 6543 dapat digunakan saat runtime. Encode karakter khusus password dalam URI. DATABASE_URL mengutamakan TLS terverifikasi dan menggantikan DB_HOST, DB_USER serta parameter terpisah di luar pengujian. Buat JWT_SECRET dengan perintah di .env.example. Simpan semua rahasia hanya di backend. Jangan memasukkan file .env ke Git.
 

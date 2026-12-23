@@ -120,5 +120,5 @@ test('Pengeluaran di atas anggaran tetap masuk dan dapat dibatalkan', async () =
 
 test('Seluruh tabel aplikasi membatasi akses role nonpemilik tanpa policy', async () => {
     const [tables] = await db.query("SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relrowsecurity");
-    expect(tables.map(row => row.relname).sort()).toEqual(Object.values(db.models).map(model => model.tableName).sort());
+    expect(tables.map(row => row.relname).sort()).toEqual(['SequelizeMeta', ...Object.values(db.models).map(model => model.tableName)].sort());
 });
