@@ -14,9 +14,7 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 
 - Pengelolaan anggaran dan target tabungan.
 
-## Fitur yang direncanakan
-
-- Monitoring dan laporan keuangan.
+- Dashboard dan laporan keuangan.
 
 ## Teknologi dan target integrasi
 
@@ -200,3 +198,9 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 - [x] CRUDS /api/v1/budgets mendukung categoryId pengeluaran, period YYYY-MM atau YYYY-MM-01, amount, pencarian nama kategori, filter periode dan pagination. spent menghitung pengeluaran bulan itu. remaining dapat negatif. overBudget hanya memberi peringatan.
 - [x] CRUDS /api/v1/saving-goals menggunakan name, targetAmount, deadline dan savedAmount opsional. PATCH savedAmount mengganti jumlah terkumpul tanpa memotong saldo. Kedua modul mengembalikan progressPercent sebagai string desimal.
 - [x] npm test lulus 118/118. Di Supabase, pengeluaran 25.25 atas batas 20 menghasilkan 126.25% dan sisa -5.25. Pengeluaran bulan berikutnya tidak ikut dihitung. Pengujian juga memeriksa duplikasi, isolasi, pembaruan dan penghapusan.
+
+## Minggu 2 — Phase 08, dashboard dan laporan
+
+- [x] GET /api/v1/reports dan /api/v1/dashboard menerima month dan year, year saja atau pasangan from dan to inklusif (maksimal 366 hari). Periode bawaan adalah bulan berjalan di Jakarta. Pembanding menggunakan bulan atau tahun kalender sebelumnya, atau rentang sebelumnya dengan durasi sama.
+- [x] summary dan previous memuat income, expense dan cashflow. categories memisahkan tipe dan kategori. monthly mencakup bulan kosong, daily memuat hari dengan transaksi. Dashboard menambahkan saldo terkini semua dompet, total tabungan terkini, lima transaksi terbaru dalam periode dan progres anggaran untuk seluruh bulan yang bersinggungan dengan periode.
+- [x] npm test lulus 129/129. Di Supabase, pemasukan 100.50 dan pengeluaran 25.25 menghasilkan arus kas 75.25. Pengujian memeriksa tanggal inklusif, perbandingan bulanan, tahun penuh dan isolasi laporan.

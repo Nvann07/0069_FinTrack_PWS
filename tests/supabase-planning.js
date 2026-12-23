@@ -38,6 +38,7 @@ async function exercisePlanning({ api, foreign, income, expense, cash, balance }
         await foreign('patch', resourcePath).send(changes).expect(404);
         await foreign('delete', resourcePath).expect(404);
     }
+    await require('./supabase-report').exerciseReport(api, foreign, cash, income);
     await api('delete', goalPath).expect(200);
     await api('delete', path).expect(200);
     for (const id of ids) await api('delete', 'transactions/' + id).expect(200);

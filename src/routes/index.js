@@ -17,4 +17,8 @@ router.use('/transactions', require('./transaction.routes'));
 router.use('/budgets', require('./budget.routes'));
 router.use('/saving-goals', require('./saving-goal.routes'));
 
+const { dashboard, reports } = require('./report.routes');
+router.use('/dashboard', dashboard);
+router.use('/reports', reports);
+
 module.exports = router;
