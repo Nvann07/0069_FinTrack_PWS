@@ -91,3 +91,9 @@ Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi 
 ## Berikutnya — Phase 03
 
 Sepakati kontrak autentikasi, lalu implementasikan registrasi, login, rotasi sesi, logout, profil, RBAC, pembatasan percobaan dan pengujian isolasi pengguna. Saat ini hanya GET /api/v1/health yang tersedia. Belum ada deployment atau frontend aktif.
+
+### Minggu 2 — Awal Phase 03, kontrol akses berdasarkan peran
+
+- [x] Menambahkan middleware requireRole untuk memeriksa status aktif dan peran akun. Middleware mengembalikan 401 tanpa identitas dan 403 jika akun tidak aktif atau peran tidak diizinkan.
+- [x] npm test lulus 20/20 dalam empat suite, termasuk sembilan tes baru pada aplikasi Express khusus pengujian.
+- [ ] Hubungkan middleware ke endpoint setelah autentikasi memuat akun terkini ke req.user. Pemeriksaan kepemilikan data keuangan tetap diperlukan untuk setiap pengguna, termasuk admin.
