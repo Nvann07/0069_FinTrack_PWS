@@ -1,5 +1,7 @@
 # FinTrack
 
+[Hasil pengujian](docs/pengujian-phase-09.md) · [Swagger UI](http://localhost:3000/api-docs/) · [OpenAPI JSON](http://localhost:3000/api-docs.json) · [Postman](postman/FinTrack.postman_collection.json) · [ERD](docs/diagrams/erd.mmd) · [Use Case](docs/diagrams/use-case.puml)
+
 ## Deskripsi Project
 
 FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pribadi. Sistem ini membantu pengguna mencatat pemasukan, pengeluaran, saldo dompet, anggaran bulanan, dan target tabungan.
@@ -9,11 +11,8 @@ FinTrack API merupakan RESTful API untuk monitoring dan pengelolaan keuangan pri
 - Pemeriksaan status, autentikasi, sesi dan profil.
 - Pengelolaan dompet pribadi.
 - Pengelolaan kategori pemasukan dan pengeluaran.
-
 - Pengelolaan transaksi keuangan.
-
 - Pengelolaan anggaran dan target tabungan.
-
 - Dashboard dan laporan keuangan.
 - Administrasi akun untuk admin.
 
@@ -51,7 +50,7 @@ Gunakan Node.js 24 dan npm ci. Salin .env.example ke .env hanya jika belum ada. 
 
 ## Rencana pengembangan full-stack
 
-Backend Express tetap di root. Setelah autentikasi, prioritas berikutnya adalah modul keuangan, laporan, pengujian, Swagger/OpenAPI, Postman dan persiapan deployment. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
+Backend Express tetap di root. Phase 01–09 mencakup 37 operasi REST, dokumentasi dan pengujian. Phase 10 direncanakan untuk persiapan deployment dan UCP 2. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
 
 | Tahap | Rencana frontend di frontend/ | Status |
 | --- | --- | --- |
@@ -80,14 +79,14 @@ Pengembangan saat ini menggunakan Supabase. Skrip test:db lama khusus untuk klas
 
 Setelah menyiapkan database pengembangan, jalankan npm run db:migrate lalu npm run db:status. Opsional, npm run db:seed membuat akun nonaktif dengan kata sandi acak beserta data contoh. Jangan gunakan data contoh untuk frontend. npm run db:unseed menghapus akun contoh beserta datanya. npm run db:undo membatalkan migration terakhir dan menghapus tabel terkait. Gunakan pembatalan hanya pada database yang aman untuk dihapus, mulai dari seeder.
 
-Gunakan connect() dari src/config/database.js dan initModels(db) dari src/models/index.js. Gunakan migration untuk perubahan skema. Jangan gunakan sync untuk membangun database. Di API mendatang, batasi semua akses menurut userId dari sesi dan pilih atribut respons secara eksplisit. Constraint mencegah relasi silang, sedangkan otorisasi pembacaan masih memerlukan pemeriksaan di API.
+Gunakan connect() dari src/config/database.js dan initModels(db) dari src/models/index.js. Gunakan migration untuk perubahan skema. Jangan gunakan sync untuk membangun database. Akses data keuangan dibatasi menurut userId dari sesi. Constraint mencegah relasi silang, sedangkan otorisasi pembacaan masih memerlukan pemeriksaan di API.
 
 Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan Decimal.js dalam perhitungan. Saldo awal berasal dari wallets.balance. Trigger PostgreSQL menentukan tipe dari kategori dan menyesuaikan saldo ketika transaksi dibuat, diubah atau dihapus. Jangan memperbarui saldo kedua kalinya di service. Saldo negatif diperbolehkan. Anggaran memakai tanggal pertama bulan dan kategori pengeluaran. Tabungan tidak mengubah saldo.
 
 ### Minggu 2 — Dokumentasi perancangan
 
 - [x] [ERD Mermaid](docs/diagrams/erd.mmd) memuat tujuh tabel aplikasi. Pemeriksaan lokal mencocokkan 54 kolom dan sembilan relasi dengan model Sequelize. Tabel metadata internal Sequelize tidak ditampilkan.
-- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) membedakan status API, autentikasi, dompet dan kategori yang sudah aktif dari fitur yang direncanakan. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
+- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) memuat autentikasi, modul keuangan, laporan dan administrasi. Pengaturan tema ditandai sebagai rencana frontend. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
 
 Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi transaksi dan anggaran ke kategori memakai user_id, category_id dan category_type. Email unik tanpa membedakan kapital. Nama dompet unik per pemilik dan nama kategori unik per pemilik serta tipe. Satu kategori pengeluaran hanya memiliki satu anggaran per pemilik per bulan.
 
@@ -226,3 +225,8 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 
 - [x] Tambahan 14 tes keamanan mencakup klaim dan masa berlaku JWT, sesi yang dicabut, CSRF, CORS, header Helmet, batas request serta penyembunyian detail kesalahan.
 - [x] Jest dengan coverage lulus 156/156 dalam 15 suite. Cakupan baris 71,34% untuk eksekusi Jest, di luar skrip integrasi Supabase dan Newman.
+
+### Minggu 2 — Penutupan Phase 09
+
+- [x] [Laporan pengujian aktual](docs/pengujian-phase-09.md) mencakup cara reproduksi, data uji, hasil dan batas pengujian. Regresi akhir lulus untuk Jest, Supabase dan Newman. Tautan berkas dokumentasi sudah diperiksa.
+- [ ] Phase 10, persiapan deployment dan UCP 2. Push serta deployment memerlukan persetujuan pemilik proyek.
