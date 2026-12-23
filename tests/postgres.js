@@ -37,6 +37,22 @@ async function run() {
         pg('pg_ctl', ['-D', data, '-l', path.join(root, 'postgres.log'), '-o', '-h 127.0.0.1 -p ' + port, '-w', 'start']);
         started = true;
         pg('createdb', ['-h', env.DB_HOST, '-p', port, '-U', env.DB_USER, env.DB_NAME]);
+        cli('db:migrate');
+        cli('db:seed:all');
+        execFileSync(process.execPath, [require.resolve('jest/bin/jest'), '--runInBand',
+            '--testMatch=**/tests/schema.js'], { env, stdio: 'inherit' });
+        cli('db:seed:undo:all');
+        const db = require('../src/config/database').connect(env);
+        try {
+            const { User } = require('../src/models').initModels(db);
+            const users = await User.findAll({ order: [['email', 'ASC']] });
+            require('node:assert/strict').deepEqual(users.map(user => user.email), ['a@example.org', 'b@example.org']);
+            console.log('Pembatalan seeder hanya menghapus akun uji.');
+        } finally {
+            await db.close();
+        }
+        cli('db:migrate:undo');
+        cli('db:migrate');
         cli('db:migrate:status');
     } finally {
         if (started) pg('pg_ctl', ['-D', data, '-m', 'fast', '-w', 'stop']);

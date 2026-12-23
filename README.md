@@ -83,3 +83,15 @@ Dokumentasi perancangan dibatasi pada ERD dan Use Case Diagram. Pemilik proyek m
 Untuk pengembangan, siapkan database PostgreSQL kosong dan role pemilik skema. Isi DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD dan DB_SSL pada .env lokal. Hindari menyimpan rahasia di Git. Gunakan npm run db:status untuk memeriksa koneksi. Gunakan NODE_EXTRA_CA_CERTS jika sertifikat server memakai CA privat.
 
 Untuk tes terisolasi, sediakan initdb, pg_ctl dan createdb di PATH atau atur $env:PG_BIN di PowerShell ke direktori bin PostgreSQL. Jalankan npm run test:db dengan akun nonadministrator. Skrip membuat klaster sementara di loopback, menggunakan kata sandi acak, lalu menghentikan dan membersihkannya.
+
+### Minggu 2 — Phase 02, skema dan integritas data
+
+- [x] Satu migration transaksional, tujuh model, sembilan relasi satu ke banyak, indeks, constraint, trigger saldo dan seeder untuk pengembangan serta tes.
+- [x] Pada 23 Desember 2026, npm test lulus 11/11 dan npm run test:db lulus 11/11 di PostgreSQL 18 lokal. Kolom tujuh model sesuai dengan hasil migration. Pengujian mencakup kepemilikan referensi, sesi, anggaran terlampaui, simpanan independen, nominal, konkurensi, rollback dan perpindahan transaksi.
+- [x] Pembatalan seeder mempertahankan kedua akun lain. Migration berhasil dibatalkan dan diterapkan ulang.
+
+Setelah menyiapkan database pengembangan, jalankan npm run db:migrate lalu npm run db:status. Opsional, npm run db:seed membuat akun nonaktif dengan kata sandi acak beserta data contoh. Jangan gunakan data contoh untuk frontend. npm run db:unseed menghapus akun contoh beserta datanya. npm run db:undo membatalkan migration terakhir dan menghapus tabel terkait. Gunakan pembatalan hanya pada database yang aman untuk dihapus, mulai dari seeder.
+
+Gunakan connect() dari src/config/database.js dan initModels(db) dari src/models/index.js. Gunakan migration untuk perubahan skema. Jangan gunakan sync untuk membangun database. Di API mendatang, batasi semua akses menurut userId dari sesi dan pilih atribut respons secara eksplisit. Constraint mencegah relasi silang, sedangkan otorisasi pembacaan masih memerlukan pemeriksaan di API.
+
+Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan Decimal.js dalam perhitungan. Saldo awal berasal dari wallets.balance. Trigger PostgreSQL menentukan tipe dari kategori dan menyesuaikan saldo ketika transaksi dibuat, diubah atau dihapus. Jangan memperbarui saldo kedua kalinya di service. Saldo negatif diperbolehkan. Anggaran memakai tanggal pertama bulan dan kategori pengeluaran. Tabungan tidak mengubah saldo.
