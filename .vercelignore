@@ -1,0 +1,12 @@
+.env
+.env.*
+.git/
+coverage/
+node_modules/
+tests/
+postman/
+docs/
+frontend/
+gateway/
+public/swagger-assets/
+*.log

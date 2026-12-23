@@ -235,3 +235,9 @@ Input tidak valid menghasilkan 400, sesi tidak valid 401, akun nonaktif 403, ser
 
 - [x] Validasi konfigurasi produksi saat aplikasi dimuat, HTTPS untuk origin yang diizinkan, cookie Secure, satu hop proxy khusus Vercel dan pemuatan CA publik dari DB_CA_CERT.
 - [x] npm test lulus 164/164. Uji baca-saja dari komputer pengembangan ke Transaction Pooler Supabase berhasil dengan konfigurasi produksi simulasi, verifikasi TLS aktif dan batas dua koneksi per instance. Belum ada deployment.
+
+### Minggu 2 — Build backend dan Swagger
+
+- [x] Konfigurasi Express di root dan Node.js 24.x. npm run build menyalin lima aset publik Swagger dari dependency terkunci. HTML dan spesifikasi JSON tetap dilayani oleh Express.
+- [x] npm test lulus 167/167. Builder @vercel/express 39.0.0 dijalankan di salinan sementara tanpa .env. Handler src/app.js dapat dimuat, pg dan bcrypt tersedia. Health, Swagger dan OpenAPI mengembalikan 200. Transaksi tanpa sesi mengembalikan 401.
+- [x] Chrome headless menampilkan 37 operasi dari paket lokal dengan simulasi penyajian aset publik. Verifikasi URL Vercel menunggu Phase 10B.

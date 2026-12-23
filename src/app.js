@@ -22,13 +22,7 @@ app.use(express.urlencoded({
     limit: '100kb',
 }));
 
-const swagger = require('swagger-ui-express');
-const specification = require('./docs/openapi');
-app.get('/api-docs.json', (req, res) => res.json(specification));
-app.use('/api-docs', swagger.serve, swagger.setup(specification, {
-    customSiteTitle: 'Dokumentasi FinTrack',
-    swaggerOptions: { validatorUrl: null, persistAuthorization: false, withCredentials: true },
-}));
+require('./docs/swagger').mountDocs(app, config.vercel);
 
 // Routing utama API
 app.use('/api/v1', routes);
