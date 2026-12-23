@@ -50,15 +50,15 @@ Gunakan Node.js 24 dan npm ci. Salin .env.example ke .env hanya jika belum ada. 
 
 ## Rencana pengembangan full-stack
 
-Backend Express tetap di root. Phase 01–09 mencakup 37 operasi REST, dokumentasi dan pengujian. Phase 10A menyiapkan backend Vercel. Deployment dan UCP 2 masih menunggu tahap berikutnya. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
+Backend Express tetap di root. Phase 01–09 mencakup 37 operasi REST, dokumentasi dan pengujian. Phase 10A menyiapkan backend Vercel. Frontend dan backend sudah aktif di Vercel. Target backend mencakup Vercel, Supabase serta VPS dengan PM2, Nginx dan Tailscale untuk UCP 2.
 
 | Tahap | Rencana frontend di frontend/ | Status |
 | --- | --- | --- |
-| 11 | React, Vite, Tailwind, navigasi responsif dan tema hitam, abu-abu, putih | Direncanakan |
-| 12 | Autentikasi, sesi dan pembatasan akses | Direncanakan |
-| 13 | Pengelolaan dompet, kategori, transaksi, anggaran dan tabungan | Direncanakan |
-| 14 | Dashboard, laporan, pengaturan dan administrasi | Direncanakan |
-| 15 | Tes menyeluruh, persiapan demo dan deployment dengan persetujuan | Direncanakan |
+| 11 | React, Vite, Tailwind, navigasi responsif dan tema hitam, abu-abu, putih | Tersedia |
+| 12 | Autentikasi, sesi dan pembatasan akses | Tersedia |
+| 13 | Pengelolaan dompet, kategori, transaksi, anggaran dan tabungan | Tersedia |
+| 14 | Dashboard, laporan, pengaturan dan administrasi | Tersedia |
+| 15 | Tes alur pengguna, panduan demo dan deployment Vercel | Tersedia |
 
 Dokumentasi perancangan dibatasi pada ERD dan Use Case Diagram. Pemilik proyek memutuskan untuk tidak membuat SRS formal. Belum ada konfirmasi bahwa dosen menghapus persyaratan tersebut.
 
