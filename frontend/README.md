@@ -56,3 +56,7 @@ Browser memanggil /api/v1 pada origin aplikasi. Vercel meneruskan permintaan ke 
 - Chrome headless pada domain produksi berhasil mendaftar, masuk, memulihkan sesi, membuat dompet, kategori, transaksi, anggaran dan tabungan, mengubah transaksi, membuka laporan dan memeriksa saldo. Penghapusan transaksi dan logout berhasil pada viewport 390 piksel. Akun sementara Newman dan Chrome sudah dibersihkan.
 - Regresi backend lulus 170 tes dalam 18 suite. Build Vite lokal dan Vercel berhasil.
 - Untuk menjalankan koleksi secara manual, impor kedua JSON di postman, pilih FinTrack Production dan isi email baru serta kata sandi khusus uji secara lokal. Gunakan hanya dengan izin pemilik database. Koleksi membuat akun, menghapus data contoh dan logout. Akunnya tetap ada setelah eksekusi manual.
+
+## Pengujian responsif
+
+Jalankan `npm run build` lalu `npm run test:responsive` dari folder frontend dengan Google Chrome terpasang. Tes Playwright memakai data simulasi dalam browser untuk memeriksa login, menu, grafik, daftar transaksi, formulir dan laporan pada sepuluh ukuran layar. Uji ini tidak membuat akun atau transaksi nyata.

@@ -7,11 +7,16 @@ export function Navigation({ open, toggle, path, user, go, logout }) {
     <>
       <header>
         <Logo />
-        <button aria-label="Menu" onClick={() => toggle(!open)}>
+        <button
+          aria-label="Menu"
+          aria-expanded={open}
+          aria-controls="navigation-panel"
+          onClick={() => toggle(!open)}
+        >
           {open ? <X /> : <Menu />}
         </button>
       </header>
-      <aside className={open ? "open" : ""}>
+      <aside id="navigation-panel" className={open ? "open" : ""}>
         <Logo />
         <nav>
           {Object.entries(pages)

@@ -1,29 +1,83 @@
+/* Tombol ikon tetap mudah disentuh pada layar sentuh dan perangkat hibrida. */
+button[aria-label],
+.actions button,
+.input button,
+.link {
+  min-width: 44px;
+  min-height: 44px;
+}
+.input:has(button) {
+  padding-right: 4px;
+  gap: 8px;
+}
+.heading {
+  flex-wrap: wrap;
+}
+.heading input {
+  max-width: 100%;
+}
+.heading h2 {
+  overflow-wrap: anywhere;
+}
+.line > b {
+  max-width: 100%;
+}
+.modal {
+  max-height: calc(100dvh - 30px);
+  overscroll-behavior: contain;
+}
+.shade {
+  grid-template-columns: minmax(0, 1fr);
+}
+body:has(.shade) {
+  overflow: hidden;
+}
+@media (pointer: coarse) {
+  input,
+  select {
+    font-size: 16px;
+  }
+}
 @media (max-width: 1000px) {
+  .shell {
+    --header-height: 68px;
+  }
   aside {
     display: none;
-    top: 68px;
+    top: var(--header-height);
     width: 100%;
+    overscroll-behavior: contain;
+    padding: 14px 18px max(14px, env(safe-area-inset-bottom));
   }
   aside.open {
     display: flex;
+  }
+  body:has(aside.open) {
+    overflow: hidden;
   }
   aside .logo {
     display: none;
   }
   header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     background: white;
-    padding: 16px 22px;
+    height: var(--header-height);
+    padding: 0 12px 0 20px;
     position: sticky;
     top: 0;
     z-index: 3;
+  }
+  header svg {
+    width: 23px;
+    height: 23px;
   }
   .workspace {
     margin: 0;
   }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 500px) and (max-width: 1000px) {
   .login {
     display: block;
   }
@@ -39,20 +93,23 @@
     min-height: 100dvh;
     gap: 38px;
   }
-  .metrics,
+}
+@media (max-width: 760px) {
   .panels {
     grid-template-columns: 1fr;
+  }
+  .metrics,
+  .panels {
     gap: 12px;
   }
   .heading {
-    flex-wrap: wrap;
     margin-bottom: 20px;
   }
   .workspace {
     padding: 22px 15px;
   }
   article {
-    padding: 18px;
+    padding: 16px;
   }
   .metrics h3 {
     margin-top: 8px;
@@ -65,9 +122,81 @@
   }
   .actions {
     margin-left: auto;
+    gap: 4px;
   }
   input,
   select {
     font-size: 16px;
+  }
+}
+@media (max-width: 660px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics article:first-child {
+    grid-column: 1 / -1;
+  }
+  .metrics article:first-child h3 {
+    font-size: 26px;
+  }
+  .metrics article:not(:first-child) h3 {
+    font-size: 17px;
+  }
+  .modal {
+    padding: 16px;
+  }
+  .line:has(.actions) .grow {
+    flex-basis: 100%;
+  }
+  .line .actions button {
+    background: #f5f5f6;
+    border-radius: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .heading input {
+    width: 100%;
+  }
+  .line:not(:has(.actions)) .grow {
+    flex-basis: 100%;
+  }
+  .bars {
+    height: 132px;
+    gap: 2px;
+  }
+  .input {
+    padding-left: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .heading .primary {
+    width: 100%;
+  }
+  .access {
+    padding-inline: 18px;
+  }
+}
+@media (max-height: 500px) {
+  .access {
+    gap: 18px;
+    padding-block: 16px;
+  }
+  .access h2 + p {
+    margin: 6px 0 14px;
+  }
+  .modal {
+    padding: 12px 16px;
+  }
+  label {
+    margin-block: 12px;
+  }
+}
+@media (min-width: 600px) and (max-width: 1000px) and (max-height: 600px) {
+  aside nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }
