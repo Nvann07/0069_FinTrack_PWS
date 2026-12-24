@@ -38,6 +38,8 @@ async function run() {
         started = true;
         pg('createdb', ['-h', env.DB_HOST, '-p', port, '-U', env.DB_USER, env.DB_NAME]);
         cli('db:migrate');
+        const browser = () => execFileSync(process.execPath, [require.resolve('./browser.cjs')], { env, stdio: 'inherit', windowsHide: true });
+        if (process.argv.includes('--browser-only')) return browser();
         cli('db:seed:all');
         execFileSync(process.execPath, [require.resolve('jest/bin/jest'), '--runInBand',
             '--testMatch=**/tests/schema.js'], { env, stdio: 'inherit' });
@@ -54,6 +56,9 @@ async function run() {
         cli('db:migrate:undo:all');
         cli('db:migrate');
         cli('db:migrate:status');
+        if (process.argv.includes('--browser')) {
+            browser();
+        }
     } finally {
         if (started) pg('pg_ctl', ['-D', data, '-m', 'fast', '-w', 'stop']);
         fs.rmSync(root, { recursive: true, force: true, maxRetries: 3 });

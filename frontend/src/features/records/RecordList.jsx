@@ -1,3 +1,4 @@
+import { Empty } from "../../components/Feedback";
 import { Pencil, Trash2, ChevronLeft, ChevronRight } from "lucide-react";
 import { types } from "../../config/records.js";
 import { money, date } from "../../utils/format.js";
@@ -17,9 +18,13 @@ export function RecordList({
   return (
     <article>
       {!data.items.length && (
-        <p className="py-10 text-center">
-          {search ? "Tidak ada hasil." : "Belum ada data."}
-        </p>
+        <Empty>
+          {search
+            ? "Tidak ada hasil untuk pencarian ini."
+            : admin
+              ? "Tidak ada pengguna yang sesuai."
+              : "Belum ada data yang sesuai. Periksa filter atau pilih Tambah."}
+        </Empty>
       )}
       {data.items.map((r) => {
         const controls = (
@@ -93,7 +98,7 @@ export function RecordList({
         );
       })}
       {data.pagination.totalPages > 1 && (
-        <div className="flex justify-center gap-4 mt-6">
+        <div className="flex justify-center items-center gap-4 mt-6">
           <button
             aria-label="Sebelumnya"
             disabled={page === 1}

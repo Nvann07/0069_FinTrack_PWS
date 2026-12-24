@@ -21,3 +21,6 @@ export const pages = {
   "admin/users": ["Pengguna", Users],
   "auth/me": ["Profil", Settings],
 };
+
+export const routeFor = (key) =>
+  "/" + ({ "auth/me": "profile", "saving-goals": "savings-goals" }[key] || key);

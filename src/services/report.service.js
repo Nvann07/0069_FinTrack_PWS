@@ -71,9 +71,12 @@ async function report(userId, filters, dashboard = false) {
 
         const { Wallet, SavingGoal, Budget, Transaction: Entry } = db.models;
         const scope = { where: { userId }, transaction };
-        const wallets = await Wallet.findAll({ ...scope, order: [['name', 'ASC']] });
-        const goals = await SavingGoal.findAll({ ...scope, order: [['deadline', 'ASC']] });
-        const budgets = await Budget.findAll({
+        const compact = filters.view === 'overview';
+        const wallets = await Wallet.findAll({ ...scope,
+            ...(compact ? { attributes: ['id', 'name', 'balance', 'type'] } : {}),
+            order: [['name', 'ASC']] });
+        const goals = compact ? [] : await SavingGoal.findAll({ ...scope, order: [['deadline', 'ASC']] });
+        const budgets = compact ? [] : await Budget.findAll({
             where: { userId, period: { [Op.between]: [from.slice(0, 7) + '-01', to] } },
             order: [['period', 'DESC'], ['id', 'ASC']], transaction,
         });
@@ -83,6 +86,7 @@ async function report(userId, filters, dashboard = false) {
             order: [['transactionDate', 'DESC'], ['createdAt', 'DESC'], ['id', 'DESC']], limit: 5, transaction,
         });
         const sum = (items, key) => items.reduce((acc, item) => acc.plus(item[key]), new Decimal(0)).toFixed(2);
+        if (compact) return { ...result, totalBalance: sum(wallets, 'balance'), wallets, recentTransactions };
         return {
             ...result, totalBalance: sum(wallets, 'balance'), totalSavings: sum(goals, 'savedAmount'),
             wallets, recentTransactions, savingGoals: progress.goals(userId, goals),

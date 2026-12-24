@@ -1,40 +1,37 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { X } from "lucide-react";
-import { request, options } from "../../services/api.js";
+import { useChoices } from "../../services/queries";
+import { request } from "../../services/api.js";
 import { pages } from "../../config/navigation.js";
 import { types, fields, labels } from "../../config/records.js";
 import { today } from "../../utils/format.js";
 
 export function RecordEditor({ path, row, close, done, go }) {
-  const [refs, set] = useState({}),
-    [error, warn] = useState(""),
+  const [error, warn] = useState(""),
     [busy, wait] = useState(false);
   const tx = path === "transactions",
     budget = path === "budgets";
-  useEffect(() => {
-    if (tx || budget)
-      Promise.all([options("categories"), tx ? options("wallets") : []])
-        .then(([cats, w]) =>
-          set({
-            walletId: w,
-            categoryId: cats.filter((c) => tx || c.type === "expense"),
-          }),
-        )
-        .catch((e) => warn(e.message));
-  }, []);
+  const wallets = useChoices("wallets", tx),
+    cats = useChoices("categories", tx || budget);
+  const refs = {
+    walletId: wallets.data,
+    categoryId: cats.data?.filter((c) => tx || c.type === "expense"),
+  };
+  const failed = (tx && wallets.error) || ((tx || budget) && cats.error);
   async function submit(e) {
     e.preventDefault();
+    if (busy) return;
     wait(true);
     warn("");
     const body = Object.fromEntries(new FormData(e.target));
     if (body.description === "") body.description = null;
     try {
-      await request(
+      const result = await request(
         path + (row.id && path !== "auth/me" ? "/" + row.id : ""),
         row.id ? "PATCH" : "POST",
         body,
       );
-      done();
+      done(result);
     } catch (e) {
       warn(e.message);
       wait(false);
@@ -62,8 +59,10 @@ export function RecordEditor({ path, row, close, done, go }) {
             <X />
           </button>
         </div>
-        {missing ? (
-          refs.categoryId ? (
+        {failed ? (
+          <p role="alert">{failed.message}</p>
+        ) : missing ? (
+          refs.categoryId && (!tx || refs.walletId) ? (
             <>
               <p className="my-5">
                 Buat{" "}

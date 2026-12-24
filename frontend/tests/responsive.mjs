@@ -4,6 +4,7 @@ import { preview } from "vite";
 
 // Semua request API browser ditangani lokal dengan data contoh.
 const user = {
+  id: "account",
   name: "Pengguna FinTrack",
   email: "test@example.org",
   role: "user",

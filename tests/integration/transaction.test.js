@@ -21,7 +21,7 @@ test.each([{ amount: 0 }, { amount: '0.00' }, { amount: -1 }, { amount: '1.001' 
     }
 );
 
-test.each(['?from=2026-04-01&to=2026-03-31', '?walletId=x', '?limit=101', '?type=bank', '?page=0', '/invalid'])(
+test.each(['?from=2026-04-01&to=2026-03-31', '?walletId=x', '?sort=amount', '?limit=101', '?type=bank', '?page=0', '/invalid'])(
     'Menolak filter atau ID transaksi %s', async suffix => {
         await request(app).get(base + suffix).set('Authorization', 'Bearer test').expect(400);
     }

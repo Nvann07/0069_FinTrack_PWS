@@ -16,7 +16,8 @@ const filters = range({
 
 function route(dashboard) {
     const router = privateRouter('user', 'admin');
-    router.get('/', validate(filters, 'query'), async (req, res) => {
+    const schema = dashboard ? filters.keys({ view: Joi.string().valid('overview') }) : filters;
+    router.get('/', validate(schema, 'query'), async (req, res) => {
         const result = await report(req.user.id, req.validated.query, dashboard);
         return successResponse(res, 200, dashboard ? 'Ringkasan keuangan' : 'Laporan keuangan', result);
     });

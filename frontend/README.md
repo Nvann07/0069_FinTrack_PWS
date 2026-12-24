@@ -4,15 +4,15 @@
 
 ## Peta kode
 
-Semua jalur berikut relatif terhadap **frontend/src/**. Mulai dari **main.jsx** untuk melihat cara React dijalankan. **App.jsx** mengelola sesi dan halaman aktif. **pages/Workspace.jsx** mengambil data sesuai menu yang dipilih.
+Semua jalur berikut relatif terhadap **frontend/src/**. Mulai dari **main.jsx** dan **App.jsx**. Rute ada di **app/router.jsx**. Sesi dikelola di **app/Session.jsx**. Lihat [audit dan pengukuran](../docs/audit-frontend.md).
 
 | Bagian yang ingin diubah | Lokasi |
 | --- | --- |
 | Menu, ikon, dan judul halaman | config/navigation.js |
 | Sidebar dan menu ponsel | layout/Navigation.jsx |
 | Logo | components/Logo.jsx |
-| Login dan pendaftaran | features/auth/LoginPage.jsx |
-| Ringkasan, grafik, dan laporan | features/dashboard/Overview.jsx |
+| Login dan pendaftaran | pages/auth/ dan features/auth/AuthForm.jsx |
+| Ringkasan, grafik, dan laporan | features/dashboard/Overview.jsx dan CashFlowChart.jsx |
 | Satu baris transaksi | features/transactions/TransactionRow.jsx |
 | Daftar data, aksi, dan pagination | features/records/RecordList.jsx |
 | Form tambah dan edit | features/records/RecordEditor.jsx |
@@ -35,9 +35,13 @@ npm run dev
 
 Buka http://localhost:5173 dan pastikan origin ini diizinkan oleh backend pengembangan. Jalankan npm run build dari frontend untuk memeriksa build produksi.
 
+## Navigasi dan data
+
+Gunakan pages/ untuk komposisi halaman, layout/ untuk kerangka, dan features/ untuk komponen. Filter berasal dari hooks/useFilters.js dan utils/filters.js. Cache serta invalidasi ada di services/queries.js.
+
 ## Alur demo
 
-1. Buat akun dan tambahkan dompet Tunai dengan saldo awal 500000.
+1. Buat akun, masuk secara terpisah, lalu tambahkan dompet Tunai dengan saldo awal 500000.
 2. Tambahkan kategori pengeluaran Makan, lalu catat transaksi 25000 untuk hari ini.
 3. Ubah nominal menjadi 30000. Pada Ringkasan, saldo menjadi Rp470.000.
 4. Buat anggaran Makan sebesar 100000 untuk bulan ini. Periksa pemakaian 30%.

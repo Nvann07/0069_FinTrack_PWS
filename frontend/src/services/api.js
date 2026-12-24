@@ -1,4 +1,11 @@
-let token, renewal;
+let token,
+  renewal,
+  generation = 0;
+export function forget() {
+  generation++;
+  token = null;
+  renewal = null;
+}
 export async function refresh() {
   if (!renewal)
     renewal = request("auth/refresh", "POST", undefined, false)
@@ -11,10 +18,18 @@ export async function refresh() {
       });
   return renewal;
 }
-export async function request(path, method = "GET", body, retry = true) {
-  const previous = token;
+export async function request(
+  path,
+  method = "GET",
+  body,
+  retry = true,
+  signal,
+) {
+  const previous = token,
+    epoch = generation;
   const res = await fetch("/api/v1/" + path, {
     method,
+    signal,
     cache: "no-store",
     headers: {
       "X-FinTrack-CSRF": "1",
@@ -23,6 +38,8 @@ export async function request(path, method = "GET", body, retry = true) {
     },
     body: JSON.stringify(body),
   });
+  if (epoch !== generation)
+    throw new DOMException("Sesi berubah", "AbortError");
   if (
     res.status === 401 &&
     retry &&
@@ -38,11 +55,15 @@ export async function request(path, method = "GET", body, retry = true) {
       }
       throw err;
     }
-    return request(path, method, body, false);
+    if (generation !== epoch)
+      throw new DOMException("Sesi berubah", "AbortError");
+    return request(path, method, body, false, signal);
   }
   const r = await res
     .json()
     .catch(() => ({ message: "Server tidak dapat dihubungi." }));
+  if (epoch !== generation)
+    throw new DOMException("Sesi berubah", "AbortError");
   if (!res.ok)
     throw Object.assign(
       new Error(
@@ -54,10 +75,16 @@ export async function request(path, method = "GET", body, retry = true) {
   if (path === "auth/logout") token = null;
   return r.data;
 }
-export async function options(path) {
+export async function options(path, signal) {
   const rows = [];
   for (let page = 1; ; page++) {
-    const data = await request(path + "?limit=100&page=" + page);
+    const data = await request(
+      path + "?limit=100&page=" + page,
+      "GET",
+      undefined,
+      true,
+      signal,
+    );
     rows.push(...data.items);
     if (page >= data.pagination.totalPages) return rows;
   }

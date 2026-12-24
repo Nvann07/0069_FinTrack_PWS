@@ -19,7 +19,7 @@ const repo = owned('Transaction', filters => {
     return {
         where,
         include: ['Wallet', 'Category'].map(association => ({ association, attributes: ['id', 'name', 'type'] })),
-        order: [['transactionDate', 'DESC'], ['createdAt', 'DESC'], ['id', 'DESC']],
+        order: ['transactionDate', 'createdAt', 'id'].map(field => [field, filters.sort === 'asc' ? 'ASC' : 'DESC']),
     };
 });
 
@@ -27,5 +27,5 @@ module.exports = financeRouter({
     label: 'Transaksi', repo,
     create: Joi.object(fields).fork(['walletId', 'categoryId', 'amount', 'transactionDate'], field => field.required()),
     update: Joi.object(fields).min(1),
-    list: range({ ...page, walletId: uuid, categoryId: uuid, type: Joi.string().valid('income', 'expense') }),
+    list: range({ ...page, sort: Joi.string().valid('asc', 'desc'), walletId: uuid, categoryId: uuid, type: Joi.string().valid('income', 'expense') }),
 });

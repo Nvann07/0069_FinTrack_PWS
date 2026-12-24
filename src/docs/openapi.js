@@ -125,7 +125,7 @@ crud('/categories', 'Kategori', 'Category', category, ['name', 'type'], { type: 
     'Nama unik per tipe dan pemilik. Tipe kategori terpakai tidak dapat diubah.');
 crud('/transactions', 'Transaksi', 'Transaction', { ...transaction, amount: nominal },
     ['categoryId', 'walletId', 'transactionDate', 'amount'],
-    { from: date, to: date, categoryId: id, walletId: id, type: categoryType },
+    { from: date, to: date, categoryId: id, walletId: id, type: categoryType, sort: choice('asc', 'desc') },
     'Tipe mengikuti kategori. Filter tanggal inklusif. Pencarian berdasarkan deskripsi.');
 crud('/budgets', 'Anggaran', 'Budget', { categoryId: id, period, amount: nominal },
     ['categoryId', 'period', 'amount'], { categoryId: id, period },
@@ -137,7 +137,7 @@ const filter = {
     query: { month: { ...int, minimum: 1, maximum: 12 }, year: { ...int, minimum: 1001, maximum: 9998 }, from: date, to: date },
     description: 'Bawaan bulan ini di Jakarta. Gunakan bulan dan tahun, tahun saja atau from dan to maksimal 366 hari. Saldo dan tabungan selalu terkini.',
 };
-operation('get', '/dashboard', 'Ringkasan', 'Lihat dashboard pribadi', ref('Dashboard'), filter);
+operation('get', '/dashboard', 'Ringkasan', 'Lihat dashboard pribadi', ref('Dashboard'), { ...filter, query: { ...filter.query, view: choice('overview') }, description: filter.description + ' Mode overview menghilangkan anggaran, target dan total tabungan.' });
 operation('get', '/reports', 'Ringkasan', 'Bandingkan arus kas dan pengeluaran per kategori', ref('Report'), filter);
 const admin = { description: 'Khusus admin aktif. Akses hanya untuk informasi akun.' };
 operation('get', '/admin/users', 'Administrasi', 'Cari akun', paged('Account'),

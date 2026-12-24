@@ -1,117 +1,98 @@
-import { ArrowRight, ArrowUpRight, ArrowDownLeft, Wallet } from "lucide-react";
-import { types } from "../../config/records.js";
-import { money, date } from "../../utils/format.js";
-import { TransactionRow } from "../transactions/TransactionRow.jsx";
-
-export function Overview({ data, go, report }) {
-  const { income, expense, cashflow } = data.summary;
-  const daily = Array.from(
-    { length: Number(data.period.to.slice(-2)) },
-    (_, i) =>
-      data.daily.find((r) => Number(r.date.slice(-2)) === i + 1) || {
-        date: data.period.from.slice(0, 8) + String(i + 1).padStart(2, "0"),
-        income: 0,
-        expense: 0,
-      },
-  );
-  const max = Math.max(
-    1,
-    ...data.daily.flatMap((x) => [+x.income, +x.expense]),
-  );
+import { memo, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { Metrics } from "./Metrics";
+import { WalletOverview } from "./WalletOverview";
+import { CashFlowChart } from "./CashFlowChart";
+import { TransactionRow } from "../transactions/TransactionRow";
+import { RecordEditor } from "../records/RecordEditor";
+import { money } from "../../utils/format";
+import { types } from "../../config/records";
+import { Empty } from "../../components/Feedback";
+import { useSession } from "../../app/Session";
+import { invalidate } from "../../services/queries";
+import { Plus, ArrowRight } from "lucide-react";
+export const Overview = memo(function Overview({ data, report }) {
+  const [hidden, hide] = useState(
+      () => sessionStorage.getItem("hide-amounts") === "1",
+    ),
+    [editor, open] = useState(null);
+  const { user, notify } = useSession(),
+    client = useQueryClient(),
+    navigate = useNavigate();
+  const value = (x) => (hidden ? "••••••" : money(x));
+  const items = report ? data.categories : data.recentTransactions;
   return (
     <>
-      <section className="metrics">
-        {[
-          [
-            report ? "Arus kas bersih" : "Total saldo",
-            report ? cashflow : data.totalBalance,
-            Wallet,
-          ],
-          ["Pemasukan", income, ArrowDownLeft],
-          ["Pengeluaran", expense, ArrowUpRight],
-        ].map(([title, value, Icon]) => (
-          <article key={title}>
-            <div className="flex justify-between">
-              {title}
-              <Icon />
-            </div>
-            <h3>{money(value)}</h3>
-          </article>
-        ))}
-      </section>
+      <Metrics
+        data={data}
+        report={report}
+        hidden={hidden}
+        toggle={() => {
+          sessionStorage.setItem("hide-amounts", hidden ? "0" : "1");
+          hide(!hidden);
+        }}
+      />
       <div className="panels">
-        <article>
-          <h3>Arus kas harian</h3>
-          <p>
-            ● Pemasukan　<span className="text-zinc-400">●</span> Pengeluaran
-          </p>
-          <div className="bars">
-            {daily.map((x) => (
-              <div
-                key={x.date}
-                title={
-                  date(x.date) +
-                  " · Masuk " +
-                  money(x.income) +
-                  " · Keluar " +
-                  money(x.expense)
-                }
-              >
-                <i style={{ height: (100 * x.income) / max + "%" }} />
-                <i style={{ height: (100 * x.expense) / max + "%" }} />
-              </div>
-            ))}
-          </div>
-          <div className="flex justify-between text-xs">
-            <span>{date(data.period.from)}</span>
-            <span>{date(data.period.to)}</span>
-          </div>
-        </article>
-        <article>
-          <h3>{report ? "Bulan sebelumnya" : "Dompet saya"}</h3>
-          {report ? (
-            ["income", "expense", "cashflow"].map((k) => (
+        <CashFlowChart key={data.period.from} data={data} hidden={hidden} />
+        {report ? (
+          <article>
+            <h3>Bulan sebelumnya</h3>
+            {["income", "expense", "cashflow"].map((k) => (
               <div className="line" key={k}>
                 {types[k] || "Arus kas"}
-                <b className="ml-auto">{money(data.previous[k])}</b>
+                <b className="ml-auto">{value(data.previous[k])}</b>
               </div>
-            ))
-          ) : (
-            <>
-              {data.wallets.map((w) => (
-                <div className="line" key={w.id}>
-                  {w.name}
-                  <b className="ml-auto">{money(w.balance)}</b>
-                </div>
-              ))}
-              <button className="link" onClick={() => go("wallets")}>
-                Kelola dompet <ArrowRight />
-              </button>
-            </>
-          )}
-        </article>
+            ))}
+          </article>
+        ) : (
+          <WalletOverview
+            wallets={data.wallets}
+            hidden={hidden}
+            add={() => open("wallets")}
+          />
+        )}
       </div>
       <article>
-        <h3>{report ? "Rincian per kategori" : "Transaksi terbaru"}</h3>
-        {report
-          ? data.categories.map((c) => (
-              <div className="line" key={c.categoryId}>
-                {c.name} · {types[c.type]}
-                <b className="ml-auto">{money(c.amount)}</b>
-              </div>
-            ))
-          : data.recentTransactions.map((r) => (
-              <TransactionRow key={r.id} r={r} />
-            ))}
-        {!(report ? data.categories : data.recentTransactions).length && (
-          <p className="py-6">Belum ada transaksi pada bulan ini.</p>
+        <div className="recent">
+          <h3>{report ? "Rincian per kategori" : "Transaksi terbaru"}</h3>
+          {!report && (
+            <button className="primary" onClick={() => open("transactions")}>
+              <Plus />
+              Tambah transaksi
+            </button>
+          )}
+        </div>
+        {!items.length && <Empty>Belum ada transaksi pada bulan ini.</Empty>}
+        {items.map((r) =>
+          report ? (
+            <div className="line" key={r.categoryId}>
+              {r.name} · {types[r.type]}
+              <b className="ml-auto">{value(r.amount)}</b>
+            </div>
+          ) : (
+            <TransactionRow key={r.id} r={r} hidden={hidden} />
+          ),
         )}
         {!report && (
-          <button className="link" onClick={() => go("transactions")}>
+          <Link className="link" to="/transactions">
             Lihat semua transaksi <ArrowRight />
-          </button>
+          </Link>
         )}
       </article>
+      {editor && (
+        <RecordEditor
+          path={editor}
+          row={{}}
+          close={() => open(null)}
+          go={(k) => navigate("/" + k)}
+          done={() => {
+            invalidate(client, editor, user);
+            open(null);
+            notify("Data berhasil ditambahkan.");
+          }}
+        />
+      )}
     </>
   );
-}
+});

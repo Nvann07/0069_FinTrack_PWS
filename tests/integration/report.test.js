@@ -22,7 +22,7 @@ test.each(['reports', 'dashboard'])('Akses privat untuk %s', async path => {
     await request(app).get('/api/v1/' + path).expect(401);
 });
 
-test.each(['month=13', 'year=123', 'from=2026-01-01', 'userId=x', 'from=2026-02-01&to=2026-01-01',
+test.each(['view=invalid', 'month=13', 'year=123', 'from=2026-01-01', 'userId=x', 'from=2026-02-01&to=2026-01-01',
     'month=1&from=2026-01-01&to=2026-01-02', 'from=2024-01-01&to=2026-01-01'])(
     'Menolak periode %s', async query => {
         auth.authenticate.mockResolvedValueOnce({ id: randomUUID(), role: 'user', isActive: true });
