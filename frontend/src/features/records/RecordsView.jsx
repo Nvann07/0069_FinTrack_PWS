@@ -5,6 +5,8 @@ import { Plus, Pencil } from "lucide-react";
 import { request } from "../../services/api";
 import { resource, invalidate } from "../../services/queries";
 import { pages, routeFor } from "../../config/navigation";
+import { ProfileButton } from "../../components/ProfileButton";
+import { useEntrance } from "../../hooks/useEntrance";
 import { useFilters } from "../../hooks/useFilters";
 import { useSession } from "../../app/Session";
 import { Skeleton, Failure, Updating } from "../../components/Feedback";
@@ -13,6 +15,7 @@ import { RecordEditor } from "./RecordEditor";
 import { RecordList } from "./RecordList";
 import { monthValue } from "../../utils/filters";
 export function RecordsView({ path }) {
+  const heading = useEntrance();
   const [f, update] = useFilters(path),
     [row, edit] = useState(null),
     [busy, wait] = useState(false);
@@ -58,7 +61,7 @@ export function RecordsView({ path }) {
   }
   return (
     <>
-      <div className="heading">
+      <div className="heading" ref={heading}>
         <h2>{pages[path][0]}</h2>
         {!profile && !admin && (
           <button
@@ -74,6 +77,7 @@ export function RecordsView({ path }) {
             <Plus /> Tambah
           </button>
         )}
+        <ProfileButton />
       </div>
       {!profile && <Filters path={path} filters={f} update={update} />}
       <Updating active={!!data && isFetching} />

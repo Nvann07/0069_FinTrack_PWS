@@ -11,6 +11,7 @@ async function verify() {
         !new URL(process.env.DATABASE_URL).hostname.endsWith('.pooler.supabase.com')) {
         throw new Error('Gunakan Supabase pengembangan');
     }
+    require('./mock-gemini.cjs')();
     const db = getDatabase();
     const { User, Transaction, Budget, SavingGoal, Category, Wallet } = db.models;
     const email = 'collection-' + randomUUID() + '@example.org';
@@ -28,7 +29,7 @@ async function verify() {
         const { stats, failures } = summary.run;
         console.log('Permintaan', stats.requests.total, 'Pemeriksaan', stats.assertions.total, 'Gagal', failures.length);
         for (const failure of failures) console.error(failure.source.name, failure.error.name);
-        if (failures.length || stats.requests.total !== 37 || stats.assertions.total !== 74) process.exitCode = 1;
+        if (failures.length || stats.requests.total !== 39 || stats.assertions.total !== 78) process.exitCode = 1;
     } finally {
         server.close();
         try {

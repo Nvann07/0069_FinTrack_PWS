@@ -6,12 +6,17 @@ aside {
   border-right: 1px solid #eee;
   display: flex;
   flex-direction: column;
-  padding: 32px 18px;
+  padding: 24px 18px;
   overflow: auto;
   z-index: 3;
 }
-aside .logo {
-  margin: 0 12px 40px;
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 18px;
+  padding: 0 0 16px 10px;
+  border-bottom: 1px solid #eee;
 }
 nav button,
 .account button {
@@ -35,16 +40,60 @@ nav .selected:hover {
 .account {
   margin-top: auto;
   border-top: 1px solid #eee;
-  padding: 20px 10px 0;
-  overflow-wrap: anywhere;
+  padding-top: 12px;
 }
-.account button {
-  padding-left: 0;
-  margin-top: 12px;
+.account button:hover {
+  background: #f4f4f5;
+}
+.profile-button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e3e3e6;
+  min-height: 46px;
+}
+.profile-button:hover,
+.profile-button[aria-current] {
+  background: #ededf0;
+}
+.profile-info {
+  display: grid;
+  line-height: 1.4;
+  font-size: 13px;
+}
+.profile-info b {
+  max-width: clamp(100px, 11vw, 180px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-info small {
+  letter-spacing: normal;
+  color: #686870;
+  font-size: 12px;
+}
+@media (min-width: 1001px) {
+  .heading > :first-child {
+    flex: 1;
+    min-width: 145px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1130px) {
+  .heading .period {
+    order: 1;
+    margin-left: auto;
+  }
+  .heading:has(.period) > :first-child {
+    flex-basis: 60%;
+  }
 }
 .workspace {
   margin-left: 246px;
-  padding: clamp(24px, 4vw, 75px);
+  padding: 18px clamp(22px, 3vw, 52px) 40px;
   max-width: 1590px;
 }
 .heading,
@@ -56,7 +105,25 @@ nav .selected:hover {
 }
 .heading {
   justify-content: space-between;
-  margin-bottom: 32px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e2e3e6;
+}
+.today {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.today svg {
+  width: 15px;
+  height: 15px;
+}
+.today time {
+  border-left: 1px solid #d3d4d7;
+  padding-left: 8px;
 }
 .heading input {
   width: auto;

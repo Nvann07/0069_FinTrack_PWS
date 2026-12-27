@@ -60,6 +60,7 @@ const errors = {
     400: 'Masukan atau referensi tidak valid', 401: 'Sesi atau kredensial tidak valid',
     403: 'Akses ditolak', 404: 'Data tidak ditemukan', 409: 'Konflik data atau relasi',
     429: 'Batas permintaan tercapai', 500: 'Kesalahan internal',
+    503: 'FinTrack AI sementara tidak tersedia',
 };
 
 function operation(method, path, tag, summary, data, options = {}) {
@@ -68,12 +69,13 @@ function operation(method, path, tag, summary, data, options = {}) {
     if (path.includes('{id}')) parameters.push({ in: 'path', name: 'id', schema: id, required: true });
     if (csrf) parameters.push({ in: 'header', name: 'X-FinTrack-CSRF', required: true,
         schema: { ...text, enum: ['1'], default: '1' } });
-    const code = method === 'post' && !['/auth/login', '/auth/logout', '/auth/refresh'].includes(path) ? 201 : 200;
+    const code = method === 'post' && !['/auth/login', '/auth/logout', '/auth/refresh', '/chat'].includes(path) ? 201 : 200;
     const responses = { [code]: { description: summary, content: json(object({ success: bool, message: text, data })) } };
     const statuses = path === '/health' ? [500] : [400, 401, 403, 500];
     if (path.includes('{id}')) statuses.push(404);
     if (method !== 'get') statuses.push(409);
     if (csrf) statuses.push(429);
+    if (path === '/chat' && method === 'post') statuses.push(503);
     for (const status of statuses) responses[status] = { description: errors[status], content: json(ref('Error')) };
     const spec = { operationId: method + path.replace(/[^a-zA-Z]/g, '_'), tags: [tag], summary, parameters, responses };
     if (security) spec.security = security;
@@ -140,6 +142,16 @@ const filter = {
 operation('get', '/dashboard', 'Ringkasan', 'Lihat dashboard pribadi', ref('Dashboard'), { ...filter, query: { ...filter.query, view: choice('overview') }, description: filter.description + ' Mode overview menghilangkan anggaran, target dan total tabungan.' });
 operation('get', '/reports', 'Ringkasan', 'Bandingkan arus kas dan pengeluaran per kategori', ref('Report'), filter);
 const admin = { description: 'Khusus admin aktif. Akses hanya untuk informasi akun.' };
+operation('get', '/chat', 'FinTrack AI', 'Periksa konfigurasi asisten', object({ geminiAvailable: bool }));
+operation('post', '/chat', 'FinTrack AI', 'Tanya keuangan atau siapkan draf transaksi', object({
+    reply: text,
+    scenarios: array(object({ monthly: text, share: text, duration: text })),
+    draft: object({ amount: money, description: text, type: categoryType }),
+}), {
+    csrf: true, body: { message: { ...text, maxLength: 500 } },
+    required: ['message'], example: { message: 'Berapa pengeluaran bulan ini?' },
+    description: 'Setiap pesan dikirim ke Google Gemini. Riwayat dan laporan akun tidak disertakan. Draf perlu dikonfirmasi. Batas 60 permintaan per 15 menit per IP.',
+});
 operation('get', '/admin/users', 'Administrasi', 'Cari akun', paged('Account'),
     { ...admin, query: { ...page, status: choice('active', 'inactive') } });
 operation('get', '/admin/users/{id}', 'Administrasi', 'Lihat detail akun', ref('Account'), admin);

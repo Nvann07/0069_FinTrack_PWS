@@ -59,6 +59,8 @@ for (const [base, variable, body, changes, query] of resources) {
 const report = folder('03 Dashboard dan laporan');
 report('get', '/dashboard?month=12&year=2026');
 report('get', '/reports?year=2026');
+report('get', '/chat');
+report('post', '/chat', { message: 'Ringkasan bulan ini' });
 const admin = folder('04 Verifikasi penolakan akses admin sebagai pengguna biasa');
 admin('get', '/admin/users?status=active', null, null, 403);
 admin('get', '/admin/users/{{userId}}', null, null, 403);

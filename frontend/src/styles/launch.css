@@ -1,0 +1,63 @@
+.launch-logo {
+  --paper: #f6f7f8;
+  --ink: #111214;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: auto;
+}
+.launch-logo.is-morphing {
+  pointer-events: none;
+}
+.launch-logo[data-theme="dark"] {
+  --paper: #111214;
+  --ink: #fff;
+}
+.launch-backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+}
+.launch-stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--ink);
+  animation: launch-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.launch-logo.is-morphing .launch-stage {
+  animation: none;
+}
+.launch-mark {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.launch-logo[data-theme="dark"] .launch-mark {
+  filter: invert(1);
+}
+.launch-word {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
+}
+@keyframes launch-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .launch-logo {
+    display: none;
+  }
+}

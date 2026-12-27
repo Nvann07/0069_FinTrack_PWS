@@ -1,0 +1,215 @@
+.shell {
+  min-height: 100dvh;
+  --surface: white;
+  --rule: #e4e4e7;
+  --hover: #f1f2f4;
+}
+.resize-nav {
+  border-radius: 10px;
+  color: #75757e;
+}
+.resize-nav:hover,
+.profile-popover :is(a, button):hover,
+.profile-button[aria-expanded="true"] {
+  background: var(--hover);
+  opacity: 1;
+}
+.theme-switch {
+  margin-left: auto;
+  width: 30px;
+  border-radius: 20px;
+  background: #d5d5da;
+  padding: 3px;
+}
+.theme-switch::after {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: white;
+}
+[aria-pressed="true"] .theme-switch::after {
+  background: #18181b;
+  transform: translateX(12px);
+}
+.profile-menu {
+  position: relative;
+}
+.profile-button > svg {
+  width: 15px;
+  color: #888;
+}
+.profile-button[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.heading:has(.profile-popover) {
+  position: relative;
+  z-index: 2;
+}
+.profile-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(250px, 100vw - 84px);
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 36px #0002;
+}
+.profile-popover > div {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.profile-popover p {
+  font-size: 12px;
+}
+.profile-popover :is(button, a) {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  justify-content: start;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 550;
+}
+@media (min-width: 1001px) {
+  .shell[data-compact="true"] {
+    aside {
+      width: 80px;
+      padding-inline: 12px;
+    }
+    .workspace {
+      margin-left: 80px;
+    }
+    .brand-row {
+      flex-direction: column;
+      padding-left: 0;
+      gap: 10px;
+    }
+    aside :is(span, .theme-switch) {
+      display: none;
+    }
+    aside button {
+      justify-content: center;
+      padding-inline: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switch::after,
+  .profile-button > svg {
+    transition: transform 0.18s;
+  }
+  .profile-popover,
+  .modal,
+  .workspace > :is(article, .filters, .panels) {
+    animation: reveal 0.22s ease-out;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0.5;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (min-width: 1001px) {
+    aside {
+      transition: width 0.2s ease;
+    }
+    .workspace {
+      transition: margin-left 0.2s ease;
+    }
+  }
+}
+.shell[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1b1c20;
+  --rule: #35363d;
+  --hover: #2b2c33;
+  background: #111215;
+  color: #f3f3f5;
+  .link { color: inherit; }
+  .logo img {
+    filter: invert(1);
+  }
+  :is(
+    header,
+    aside,
+    article,
+    .period,
+    .modal,
+    .profile-button,
+    .input,
+    input,
+    select
+  ) {
+    background: var(--surface);
+    border-color: var(--rule);
+  }
+  :is(.heading, .account, .line, .brand-row, .today time, .bars, .link) {
+    border-color: var(--rule);
+  }
+  :is(p, .profile-info small, aside button, .resize-nav, .input svg) {
+    color: #bcbec8;
+  }
+  :is(
+    nav button:hover,
+    .account button:hover,
+    .profile-button:hover,
+    .profile-button[aria-expanded="true"],
+    .period button:hover,
+    .wallet-panel button:hover,
+    .line i,
+    .card-label i,
+    .empty svg,
+    .badge,
+    .bars div:hover,
+    .bars div:focus
+  ) {
+    background: var(--hover);
+    color: #eeeef1;
+  }
+  :is(nav button.selected, .primary, .avatar, .tip, .toast) {
+    background: #efeff2;
+    color: #18191d;
+  }
+  .metrics article:first-child {
+    background: linear-gradient(120deg, #25262d, #393a43);
+  }
+  .bars {
+    background: repeating-linear-gradient(
+      var(--rule) 0 1px,
+      transparent 1px 25%
+    );
+  }
+  .bars i {
+    background: #fafafa;
+  }
+  .bars i + i {
+    background: #81818e;
+  }
+  .skeleton i {
+    background: linear-gradient(120deg, var(--surface), var(--hover));
+  }
+  :is(input:focus, select:focus, .input:focus-within) {
+    border-color: #aaa;
+  }
+  [role="alert"] {
+    color: #ffbbbb;
+    border-color: currentColor;
+  }
+  progress {
+    accent-color: #eee;
+  }
+}

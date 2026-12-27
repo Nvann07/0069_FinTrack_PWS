@@ -5,8 +5,12 @@ import { pages } from "../../config/navigation";
 import { useFilters } from "../../hooks/useFilters";
 import { Skeleton, Failure, Updating } from "../../components/Feedback";
 import { Overview } from "./Overview";
+import { ProfileButton } from "../../components/ProfileButton";
+import { Today } from "../../components/Today";
+import { useEntrance } from "../../hooks/useEntrance";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 export function PeriodView({ path }) {
+  const heading = useEntrance();
   const [filters, update] = useFilters(path),
     { user } = useSession(),
     client = useQueryClient();
@@ -33,14 +37,14 @@ export function PeriodView({ path }) {
   }
   return (
     <>
-      <div className="heading">
+      <div className="heading" ref={heading}>
         <div>
           <h2>{pages[path][0]}</h2>
-          <p>
-            {path === "dashboard"
-              ? "Pantau saldo dan aktivitas keuanganmu."
-              : "Bandingkan arus kas dengan bulan sebelumnya."}
-          </p>
+          {path === "dashboard" ? (
+            <Today />
+          ) : (
+            <p>Bandingkan arus kas dengan bulan sebelumnya.</p>
+          )}
         </div>
         <div className="period">
           {arrow(-1, ChevronLeft, "Bulan sebelumnya")}
@@ -80,6 +84,7 @@ export function PeriodView({ path }) {
           />
           {arrow(1, ChevronRight, "Bulan berikutnya")}
         </div>
+        <ProfileButton />
       </div>
       <Updating active={query.isFetching && !!query.data} />
       {query.error && <Failure error={query.error} retry={query.refetch} />}

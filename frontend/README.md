@@ -1,5 +1,13 @@
 # FinTrack Web
 
+## FinTrack AI
+
+Tekan ikon bintang di kanan bawah setelah masuk. Coba “Ringkasan bulan ini”, “Pengeluaran bulan lalu”, “Cek anggaran”, “Target tabungan” atau “Catat makan siang 15 ribu dari Tunai”. Pilih **Tinjau transaksi**, periksa kategori, dompet, tanggal dan nominal, lalu pilih **Simpan**. Menutup draf tidak mengubah saldo.
+
+Setiap pesan dikirim ke Google Gemini. Hindari menulis data sensitif. Riwayat percakapan dan laporan akun tidak dikirim. Riwayat terakhir tersimpan di memori tab hingga halaman dimuat ulang atau akun keluar.
+
+Simpan `GEMINI_API_KEY` di backend dan deploy ulang. Model bawaan `gemini-3.1-flash-lite` bisa diganti melalui `GEMINI_MODEL`. `GET /api/v1/chat` memeriksa keberadaan konfigurasi. `POST /api/v1/chat` menerima `message` sepanjang 1–500 karakter dengan token Bearer dan header `X-FinTrack-CSRF: 1`. Batasnya 60 permintaan per alamat IP per 15 menit. Respons berisi `reply` dan bila sesuai `draft`. Jika Gemini tidak dapat digunakan, API mengembalikan 503. Backend menghitung nominal dan hanya menyimpan transaksi melalui endpoint transaksi setelah konfirmasi.
+
 [Buka aplikasi](https://fintrack-v7.vercel.app/) · [Swagger](https://fintrack-pws.vercel.app/api-docs/)
 
 ## Peta kode

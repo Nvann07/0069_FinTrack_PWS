@@ -1,6 +1,57 @@
 import { ArrowDownLeft, ArrowUpRight, Wallet, Eye, EyeOff } from "lucide-react";
 import { money } from "../../utils/format";
+import { useLayoutEffect, useRef } from "react";
+import { gsap } from "gsap";
+
+function Balance({ value }) {
+  const amount = useRef(null);
+  const formatted = money(value);
+  useLayoutEffect(() => {
+    const target = amount.current;
+    const total = Number(value);
+    if (!total || !Number.isSafeInteger(total)) return;
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const counter = { value: 0 };
+      gsap.to(counter, {
+        value: total,
+        duration: 0.45,
+        ease: "power2.out",
+        onUpdate: () => {
+          target.textContent = money(Math.round(counter.value));
+        },
+      });
+      return () => {
+        target.textContent = formatted;
+      };
+    });
+    return () => media.revert();
+  }, [value, formatted]);
+  return (
+    <h3 aria-label={formatted}>
+      <span ref={amount} aria-hidden="true">
+        {formatted}
+      </span>
+    </h3>
+  );
+}
+
 export function Metrics({ data, report, hidden, toggle }) {
+  const metrics = useRef(null);
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(metrics.current.children, {
+        y: 12,
+        opacity: 0.55,
+        duration: 0.35,
+        stagger: 0.055,
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    });
+    return () => media.revert();
+  }, []);
   const { income, expense, cashflow } = data.summary;
   const cards = [
     [
@@ -12,7 +63,7 @@ export function Metrics({ data, report, hidden, toggle }) {
     ["Pengeluaran", expense, ArrowUpRight],
   ];
   return (
-    <section className="metrics">
+    <section className="metrics" ref={metrics}>
       {cards.map(([label, value, Icon], i) => (
         <article key={label}>
           <div className="card-label">
@@ -30,7 +81,13 @@ export function Metrics({ data, report, hidden, toggle }) {
               </button>
             )}
           </div>
-          <h3>{hidden ? "••••••" : money(value)}</h3>
+          {hidden ? (
+            <h3>••••••</h3>
+          ) : i === 0 ? (
+            <Balance key={value} value={value} />
+          ) : (
+            <h3>{money(value)}</h3>
+          )}
           {i === 0 && (
             <svg
               className="waves"

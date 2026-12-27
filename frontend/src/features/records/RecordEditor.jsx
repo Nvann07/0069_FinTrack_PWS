@@ -15,7 +15,9 @@ export function RecordEditor({ path, row, close, done, go }) {
     cats = useChoices("categories", tx || budget);
   const refs = {
     walletId: wallets.data,
-    categoryId: cats.data?.filter((c) => tx || c.type === "expense"),
+    categoryId: cats.data?.filter((c) =>
+      tx ? !row.draftType || c.type === row.draftType : c.type === "expense",
+    ),
   };
   const failed = (tx && wallets.error) || ((tx || budget) && cats.error);
   async function submit(e) {
@@ -108,10 +110,19 @@ export function RecordEditor({ path, row, close, done, go }) {
                     : ["transactionDate", "deadline"].includes(k)
                       ? "date"
                       : "text";
+                const matches =
+                  tx && row.draftType && choices
+                    ? choices.filter((option) =>
+                        (" " + row.description.toLowerCase() + " ").includes(
+                          " " + option.name.toLowerCase() + " ",
+                        ),
+                      )
+                    : [];
                 const value =
                   k === "period"
                     ? (row.period || today()).slice(0, 7)
                     : (row[k] ??
+                      (matches.length === 1 ? matches[0].id : undefined) ??
                       (k === "transactionDate"
                         ? today()
                         : ["balance", "savedAmount"].includes(k)

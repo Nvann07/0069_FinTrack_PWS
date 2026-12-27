@@ -20,6 +20,7 @@ router.use('/saving-goals', require('./saving-goal.routes'));
 const { dashboard, reports } = require('./report.routes');
 router.use('/dashboard', dashboard);
 router.use('/reports', reports);
+router.use('/chat', require('./chat.routes'));
 
 router.use('/admin/users', require('./admin.routes'));
 

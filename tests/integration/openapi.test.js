@@ -3,11 +3,11 @@ const parser = require('@apidevtools/swagger-parser');
 const app = require('../../src/app');
 const spec = require('../../src/docs/openapi');
 
-test('Kontrak OpenAPI valid dan mencakup 37 operasi unik', async () => {
+test('Kontrak OpenAPI valid dan mencakup 39 operasi unik', async () => {
     await parser.validate(JSON.parse(JSON.stringify(spec)));
     const operations = Object.values(spec.paths).flatMap(path => Object.values(path).map(op => op.operationId));
-    expect(operations).toHaveLength(37);
-    expect(new Set(operations).size).toBe(37);
+    expect(operations).toHaveLength(39);
+    expect(new Set(operations).size).toBe(39);
 });
 
 test('Dokumen JSON dan aset Swagger UI dapat dimuat', async () => {

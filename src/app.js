@@ -23,6 +23,7 @@ app.use(express.urlencoded({
 }));
 
 require('./docs/swagger').mountDocs(app, config.vercel);
+app.get('/', require('./docs/home'));
 
 // Routing utama API
 app.use('/api/v1', routes);
