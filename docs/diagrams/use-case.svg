@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1540" width="1000" height="1540" role="img" aria-labelledby="title desc">
+  <title id="title">FinTrack — Diagram Use Case</title>
+  <desc id="desc">Cakupan Phase 08 dan rencana aplikasi. Pengunjung memiliki tiga use case. Pengguna memiliki sebelas use case. Admin mewarisi akses pengguna dan mengelola akun.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5 1 9" fill="none" stroke="#566779" stroke-width="1.4"/></marker>
+    <g id="actor" stroke="#172638" stroke-width="3" fill="none" stroke-linecap="round"><circle cy="-30" r="12"/><path d="M0 -18V15M-24 -5H24M-18 39L0 15 18 39"/></g>
+  </defs>
+  <rect width="1000" height="1540" fill="#fff"/>
+  <g font-family="Arial, sans-serif" fill="#172638" font-size="18">
+    <rect x="36" y="30" width="46" height="46" rx="13" fill="#172638"/>
+    <path d="M48 65V52M59 65V45M70 65V39" stroke="white" stroke-width="5"/>
+    <text x="100" y="62" font-weight="bold" font-size="31">FinTrack · Diagram Use Case</text>
+    <text x="958" y="57" text-anchor="end" font-size="17" fill="#536478">Phase 08 dan rencana aplikasi</text>
+    <rect x="362" y="102" width="604" height="1360" rx="18" fill="#f7f9fc" stroke="#33465a" stroke-width="2"/>
+    <text x="664" y="137" text-anchor="middle" font-size="22" font-weight="bold">FinTrack</text>
+    <ellipse cx="664" cy="186" rx="235" ry="28" fill="white" stroke="#546677" stroke-width="1.6"/>
+    <text x="664" y="192" text-anchor="middle">Memeriksa status API</text>
+    <rect x="391" y="228" width="546" height="383" rx="12" fill="#edf5ff" stroke="#2d5d91"/>
+    <text x="664" y="253" text-anchor="middle" font-size="16" font-weight="bold" fill="#2d5d91">Autentikasi aktif</text>
+    <ellipse cx="664" cy="297" rx="235" ry="28" fill="white" stroke="#2d5d91" stroke-width="1.6"/>
+    <text x="664" y="303" text-anchor="middle">Mendaftar sebagai pengguna</text>
+    <ellipse cx="664" cy="365" rx="235" ry="28" fill="white" stroke="#2d5d91" stroke-width="1.6"/>
+    <text x="664" y="371" text-anchor="middle">Masuk</text>
+    <ellipse cx="664" cy="433" rx="235" ry="28" fill="white" stroke="#2d5d91" stroke-width="1.6"/>
+    <text x="664" y="439" text-anchor="middle">Melihat profil dan memperbarui nama</text>
+    <ellipse cx="664" cy="501" rx="235" ry="28" fill="white" stroke="#2d5d91" stroke-width="1.6"/>
+    <text x="664" y="507" text-anchor="middle">Memperbarui sesi</text>
+    <ellipse cx="664" cy="569" rx="235" ry="28" fill="white" stroke="#2d5d91" stroke-width="1.6"/>
+    <text x="664" y="575" text-anchor="middle">Keluar</text>
+    <ellipse cx="664" cy="650" rx="235" ry="28" fill="white" stroke="#546677" stroke-width="1.6"/>
+    <text x="664" y="656" text-anchor="middle">Mengelola dan mencari dompet sendiri</text>
+    <ellipse cx="664" cy="718" rx="235" ry="28" fill="white" stroke="#546677" stroke-width="1.6"/>
+    <text x="664" y="724" text-anchor="middle">Mengelola dan mencari kategori sendiri</text>
+    <rect x="391" y="760" width="546" height="383" rx="12" fill="#ecf9f6" stroke="#146a61"/>
+    <text x="664" y="785" text-anchor="middle" font-size="16" font-weight="bold" fill="#146a61">Keuangan pribadi</text>
+    <ellipse cx="664" cy="829" rx="235" ry="28" fill="white" stroke="#146a61" stroke-width="1.6"/>
+    <text x="664" y="835" text-anchor="middle">Memantau dashboard</text>
+    <ellipse cx="664" cy="897" rx="235" ry="28" fill="white" stroke="#146a61" stroke-width="1.6"/>
+    <text x="664" y="903" text-anchor="middle">Mengelola transaksi</text>
+    <ellipse cx="664" cy="965" rx="235" ry="28" fill="white" stroke="#146a61" stroke-width="1.6"/>
+    <text x="664" y="971" text-anchor="middle">Memantau dan mengatur anggaran</text>
+    <ellipse cx="664" cy="1033" rx="235" ry="28" fill="white" stroke="#146a61" stroke-width="1.6"/>
+    <text x="664" y="1039" text-anchor="middle">Mengelola target tabungan</text>
+    <ellipse cx="664" cy="1101" rx="235" ry="28" fill="white" stroke="#146a61" stroke-width="1.6"/>
+    <text x="664" y="1107" text-anchor="middle">Melihat laporan keuangan</text>
+    <rect x="391" y="1147" width="546" height="111" rx="12" fill="#fff7e6" stroke="#875815" stroke-dasharray="6 4"/>
+    <text x="664" y="1172" text-anchor="middle" font-size="16" font-weight="bold" fill="#875815">Direncanakan untuk frontend</text>
+    <ellipse cx="664" cy="1216" rx="235" ry="28" fill="white" stroke="#875815" stroke-width="1.6"/>
+    <text x="664" y="1222" text-anchor="middle">Mengatur tema</text>
+    <rect x="391" y="1260" width="546" height="179" rx="12" fill="#f5f1ff" stroke="#685093"/>
+    <text x="664" y="1285" text-anchor="middle" font-size="16" font-weight="bold" fill="#685093">Administrasi</text>
+    <ellipse cx="664" cy="1329" rx="235" ry="28" fill="white" stroke="#685093" stroke-width="1.6"/>
+    <text x="664" y="1335" text-anchor="middle">Mencari dan melihat detail akun</text>
+    <ellipse cx="664" cy="1397" rx="235" ry="28" fill="white" stroke="#685093" stroke-width="1.6"/>
+    <text x="664" y="1403" text-anchor="middle">Mengaktifkan atau menonaktifkan akun</text>
+    <use href="#actor" x="116" y="285"/>
+    <text x="116" y="355" font-weight="bold" text-anchor="middle">Pengunjung</text>
+    <path d="M152 285L350 186H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 285L350 297H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 285L350 365H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <use href="#actor" x="116" y="790"/>
+    <text x="116" y="860" font-weight="bold" text-anchor="middle">Pengguna</text>
+    <path d="M152 790L350 433H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 501H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 1216H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 569H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 829H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 650H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 718H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 897H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 965H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 1033H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 790L350 1101H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <use href="#actor" x="116" y="1360"/>
+    <text x="116" y="1430" font-weight="bold" text-anchor="middle">Admin</text>
+    <path d="M152 1360L350 1329H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M152 1360L350 1397H428" fill="none" stroke="#566779" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <path d="M116 1304V911M103 911H129L116 887Z" fill="white" stroke="#33465a" stroke-width="2"/>
+    <text x="116" y="1104" text-anchor="middle" transform="rotate(-90 116 1104)" fill="#536478" stroke="white" stroke-width="12" paint-order="stroke" font-size="16">Mewarisi akses pengguna</text>
+    <text x="500" y="1506" text-anchor="middle" font-size="17">Akses keuangan hanya untuk data sendiri. Administrasi hanya mencakup akun.</text>
+  </g>
+</svg>

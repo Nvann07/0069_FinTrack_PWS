@@ -4,7 +4,7 @@
 
 [Aplikasi FinTrack](https://fintrack-v7.vercel.app/) | [Panduan kode frontend](frontend/README.md) | [Swagger produksi](https://fintrack-pws.vercel.app/api-docs/)
 
-[Hasil pengujian](docs/pengujian-phase-09.md) · [Swagger UI](http://localhost:3000/api-docs/) · [OpenAPI JSON](http://localhost:3000/api-docs.json) · [Postman](postman/FinTrack.postman_collection.json) · [ERD](docs/diagrams/erd.mmd) · [Use Case](docs/diagrams/use-case.puml)
+[Hasil pengujian](docs/pengujian-phase-09.md) · [Swagger UI](http://localhost:3000/api-docs/) · [OpenAPI JSON](http://localhost:3000/api-docs.json) · [Postman](postman/FinTrack.postman_collection.json) · [ERD](docs/diagrams/erd.mmd) · [Use Case](docs/diagrams/use-case.svg)
 
 ## Deskripsi Project
 
@@ -90,7 +90,9 @@ Nominal disimpan sebagai NUMERIC(19,2). Pertahankan bentuk string atau gunakan D
 ### Minggu 2 — Dokumentasi perancangan
 
 - [x] [ERD Mermaid](docs/diagrams/erd.mmd) memuat tujuh tabel aplikasi. Pemeriksaan lokal mencocokkan 54 kolom dan sembilan relasi dengan model Sequelize. Tabel metadata internal Sequelize tidak ditampilkan.
-- [x] [Use Case Diagram PlantUML](docs/diagrams/use-case.puml) memuat autentikasi, modul keuangan, laporan dan administrasi. Pengaturan tema ditandai sebagai rencana frontend. Diagram dapat diekspor ke SVG atau PNG dari editor masing-masing.
+- [x] [Diagram Use Case](docs/diagrams/use-case.svg) menampilkan cakupan Phase 08 dan rencana aplikasi. [Sumber PlantUML](docs/diagrams/use-case.puml) tersedia untuk penyuntingan.
+
+[![Diagram Use Case FinTrack untuk pengunjung, pengguna, dan admin](docs/diagrams/use-case.svg)](docs/diagrams/use-case.svg)
 
 Referensi transaksi ke dompet memakai pasangan user_id dan wallet_id. Referensi transaksi dan anggaran ke kategori memakai user_id, category_id dan category_type. Email unik tanpa membedakan kapital. Nama dompet unik per pemilik dan nama kategori unik per pemilik serta tipe. Satu kategori pengeluaran hanya memiliki satu anggaran per pemilik per bulan.
 
