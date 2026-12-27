@@ -4,7 +4,7 @@ const { randomUUID, randomBytes } = require('node:crypto');
 const { once } = require('node:events');
 const app = require('../src/app');
 const { getDatabase } = require('../src/models/database');
-const collection = require('../postman/FinTrack.postman_collection.json');
+const collection = require('../../postman/FinTrack.postman_collection.json');
 
 async function verify() {
     if (process.env.NODE_ENV !== 'development' ||

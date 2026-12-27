@@ -1,4 +1,4 @@
-const { chromium } = require("../frontend/node_modules/playwright-core");
+const { chromium } = require("../../client/node_modules/playwright-core");
 const { once } = require("node:events");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
@@ -15,7 +15,7 @@ async function run() {
   const base = "http://127.0.0.1:" + server.address().port;
   process.env.CORS_ORIGINS = base;
   process.env.JWT_SECRET = randomUUID();
-  const dist = path.resolve(__dirname, "../frontend/dist");
+  const dist = path.resolve(__dirname, "../../client/dist");
   const api = require("../src/app");
   host.use((req, res, next) =>
     req.path.startsWith("/api/") ? api(req, res, next) : next(),

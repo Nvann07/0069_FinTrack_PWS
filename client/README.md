@@ -12,7 +12,7 @@ Simpan `GEMINI_API_KEY` di backend dan deploy ulang. Model bawaan `gemini-3.1-fl
 
 ## Peta kode
 
-Semua jalur berikut relatif terhadap **frontend/src/**. Mulai dari **main.jsx** dan **App.jsx**. Rute ada di **app/router.jsx**. Sesi dikelola di **app/Session.jsx**. Lihat [audit dan pengukuran](../docs/audit-frontend.md).
+Semua jalur berikut relatif terhadap **client/src/**. Mulai dari **main.jsx** dan **App.jsx**. Rute ada di **app/router.jsx**. Sesi dikelola di **app/Session.jsx**. Lihat [audit dan pengukuran](../docs/audit-frontend.md).
 
 | Bagian yang ingin diubah | Lokasi |
 | --- | --- |
@@ -33,15 +33,15 @@ Dompet, kategori, transaksi, anggaran, dan tabungan memakai formulir bersama. Un
 
 ## Menjalankan di komputer sendiri
 
-Gunakan Node.js 24. Siapkan database pengembangan dan .env backend mengikuti README di root. Jalankan npm ci dan npm run dev dari root untuk API pada port 3000. Pada terminal lain jalankan perintah berikut dari root.
+Gunakan Node.js 24. Siapkan `server/.env` berdasarkan `server/.env.example` dan hubungkan ke database pengembangan. Jalankan `npm ci` dan `npm run dev` dari `server/` untuk API pada port 3000. Pada terminal lain jalankan perintah berikut dari root repositori.
 
 ```powershell
-cd frontend
+cd client
 npm ci
 npm run dev
 ```
 
-Buka http://localhost:5173 dan pastikan origin ini diizinkan oleh backend pengembangan. Jalankan npm run build dari frontend untuk memeriksa build produksi.
+Buka http://localhost:5173 dan pastikan origin ini diizinkan oleh backend pengembangan. Jalankan npm run build dari client untuk memeriksa build produksi.
 
 ## Navigasi dan data
 
@@ -58,7 +58,7 @@ Gunakan pages/ untuk komposisi halaman, layout/ untuk kerangka, dan features/ un
 
 ## Deployment
 
-Proyek Vercel fintrack-web-0069 menggunakan root frontend, preset Vite, Node.js 24 dan branch main. Backend fintrack-pws memakai root repositori. Jangan mengecualikan frontend di .vercelignore root karena kedua proyek berbagi repositori. Push ke main memicu build keduanya.
+Di Vercel, gunakan Root Directory `client` untuk fintrack-web-0069 (Vite) dan `server` untuk fintrack-pws (Express). Keduanya menggunakan Node.js 24 dan branch `main`.
 
 Browser memanggil /api/v1 pada origin aplikasi. Vercel meneruskan permintaan ke backend melalui aturan di vercel.json. CORS_ORIGINS backend produksi mencakup https://fintrack-v7.vercel.app dan https://fintrack-web-0069.vercel.app. Jika domain berubah, ubah allowlist dan deploy ulang backend. Jangan menambahkan wildcard untuk preview. JWT ada di memori. localStorage hanya menyimpan penanda sesi. Refresh memakai cookie HttpOnly dan Secure di produksi.
 
@@ -71,4 +71,4 @@ Browser memanggil /api/v1 pada origin aplikasi. Vercel meneruskan permintaan ke 
 
 ## Pengujian responsif
 
-Jalankan `npm run build` lalu `npm run test:responsive` dari folder frontend dengan Google Chrome terpasang. Tes Playwright memakai data simulasi dalam browser untuk memeriksa login, menu, grafik, daftar transaksi, formulir dan laporan pada sepuluh ukuran layar. Uji ini tidak membuat akun atau transaksi nyata.
+Jalankan `npm run build` lalu `npm run test:responsive` dari folder client dengan Google Chrome terpasang. Tes Playwright memakai data simulasi dalam browser untuk memeriksa login, menu, grafik, daftar transaksi, formulir dan laporan pada sepuluh ukuran layar. Uji ini tidak membuat akun atau transaksi nyata.

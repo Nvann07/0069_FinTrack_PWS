@@ -7,7 +7,7 @@ Backend produksi tersedia di [FinTrack](https://fintrack-pws.vercel.app/api-docs
 | Pengaturan | Nilai |
 | --- | --- |
 | Repository | 0069_FinTrack_PWS |
-| Root Directory | Root repository (.) |
+| Root Directory | `server` |
 | Framework Preset | Express |
 | Node.js | 24.x |
 | Instalasi | npm ci |
@@ -16,7 +16,7 @@ Backend produksi tersedia di [FinTrack](https://fintrack-pws.vercel.app/api-docs
 | Entry point | src/app.js, ekspor CommonJS |
 | Server pengembangan | npm run dev melalui src/server.js |
 
-[Vercel mengenali aplikasi Express](https://vercel.com/docs/frameworks/backend/express) dari src/app.js. Build menyiapkan lima aset Swagger di public/swagger-assets untuk CDN. Jangan menjadikan public sebagai Output Directory karena fungsi Express juga diperlukan. Jangan mengarahkan semua permintaan ke index.html. Saat frontend tersedia, buat proyek terpisah dengan root frontend/.
+[Vercel mengenali aplikasi Express](https://vercel.com/docs/frameworks/backend/express) dari src/app.js. Build menyiapkan lima aset Swagger di public/swagger-assets untuk CDN. Jangan menjadikan public sebagai Output Directory karena fungsi Express juga diperlukan. Jangan mengarahkan semua permintaan ke index.html. Proyek fintrack-web-0069 menggunakan `client/` dengan preset Vite.
 
 ## Environment produksi
 
@@ -39,7 +39,7 @@ Gunakan [CA dan verifikasi TLS Supabase](https://supabase.com/docs/guides/platfo
 
 ## Pemeriksaan Phase 10A
 
-Jalankan dari root setelah npm ci dan konfigurasi .env pengembangan.
+Jalankan dari `server/` setelah `npm ci` dan konfigurasi `server/.env` pengembangan.
 
 ```powershell
 npm run build
@@ -84,6 +84,6 @@ Vercel menjadi satu-satunya hop proxy tepercaya dalam konfigurasi ini. [Dokument
 
 Proyek fintrack-pws memakai Node.js 24.x. Pemeriksaan Supabase lulus dengan kode 0. Tidak ada migration yang perlu dijalankan.
 
-Pola /docs/ dalam .vercelignore hanya mengecualikan dokumentasi di root agar src/docs tetap tersedia. Jika permintaan aset diteruskan ke Express, rute di src/docs/swagger.js melayani lima berkas yang sama dengan build dari src/docs/assets.js.
+Dokumentasi proyek berada di `docs/`. Kode Swagger di `server/src/docs/` diperlukan saat build dan saat Express melayani aset.
 
 Health produksi, halaman Swagger, lima aset, skrip inisialisasi, dan JSON dengan 37 operasi mengembalikan HTTP 200. Transaksi anonim menghasilkan 401 dengan no-store. Login dari origin asing menghasilkan 403 dan formulir kosong dari origin produksi menghasilkan 400. Login akun nyata, rotasi cookie dan hak admin belum diuji pada domain publik.

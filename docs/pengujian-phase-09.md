@@ -44,6 +44,7 @@ Cakupan hanya menghitung file yang diinstrumentasi Jest. Integrasi Supabase dan 
 Gunakan proyek Supabase khusus pengembangan dengan migration aktif, NODE_ENV=development, DATABASE_URL, JWT_SECRET dan CA yang sesuai. Skrip integrasi membuat data sementara dan menghapus data milik akun uji di blok finally. Jangan mengarahkannya ke produksi.
 
 ```powershell
+cd server
 npm ci
 npm run test:coverage -- --coverageReporters=text-summary --coverageReporters=json-summary
 npm run test:supabase

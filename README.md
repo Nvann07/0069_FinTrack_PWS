@@ -24,6 +24,7 @@
 - **FinTrack AI** — Mengintegrasikan Google Gemini untuk menjawab pertanyaan keuangan, menyiapkan draf transaksi, dan menampilkan tabel simulasi waktu menabung berdasarkan target dan penghasilan.
 - **Dashboard dan beranda API** — Memperbarui tampilan dashboard serta membuat beranda backend yang menampilkan status server, versi API, dan akses ke Swagger serta Health Check.
 - **Dokumentasi** — Menambahkan pratinjau diagram use case dalam format SVG agar dapat dibuka langsung di GitHub.
+- **Struktur proyek** — Memisahkan API Express di [server/](server/) dan aplikasi React di [client/](client/). Dokumentasi dan koleksi pengujian tetap ada di [docs/](docs/) dan [postman/](postman/).
 
 ## 🔗 Tautan Proyek
 

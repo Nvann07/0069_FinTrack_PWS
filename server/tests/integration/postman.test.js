@@ -1,5 +1,5 @@
-const collection = require('../../postman/FinTrack.postman_collection.json');
-const generated = require('../../postman/generate');
+const collection = require('../../../postman/FinTrack.postman_collection.json');
+const generated = require('../../../postman/generate');
 const api = require('../../src/docs/openapi');
 
 test('Koleksi sama dengan generator dan mencakup semua operasi OpenAPI', () => {

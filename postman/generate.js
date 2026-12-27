@@ -1,7 +1,7 @@
 // Bangun ulang koleksi setelah kontrak API berubah.
 const fs = require('node:fs');
 const path = require('node:path');
-const api = require('../src/docs/openapi');
+const api = require('../server/src/docs/openapi');
 
 const folders = [];
 function folder(name) {
